@@ -2,7 +2,7 @@
 
 ## 3.1 Requisiti non funzionali (NF)
 
-Ogni requisito si può verificare con il controllo indicato accanto. Per la valutazione utilizziamo una macchina di riferimento con CPU quad-core e 8 GB di RAM e un archivio di test (l'archivio di riferimento) formato da 50 aule, 200 docenti e 5.000 prenotazioni.
+Ogni requisito si può verificare con il controllo indicato accanto. Per la valutazione delle prestazioni utilizzeremo una macchina di riferimento con processore Intel Core Ultra 7 255H (16 core), 32 GB di RAM, sistema operativo Fedora Linux 44 e JDK 8 (Azul Zulu 8u442). I test saranno eseguiti su un archivio di riferimento formato da 8 aule, 12 docenti e 40 prenotazioni.
 
 * ID: NF1 | Categoria: Prestazioni | Requisito: La ricerca delle aule disponibili (FI3.1) sull'archivio di riferimento deve completarsi entro 1 secondo. | Verifica: Test automatico temporizzato | Priorità: SHOULD   
 * ID: NF2 | Categoria: Prestazioni | Requisito: La generazione di una serie di 12 mesi su 3 giorni settimanali (circa 150 occorrenze), comprensiva del controllo conflitti, deve richiedere al massimo 1 secondo sull'archivio di riferimento. | Verifica: Test automatico temporizzato | Priorità: SHOULD   
