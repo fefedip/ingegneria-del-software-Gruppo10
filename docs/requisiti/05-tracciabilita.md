@@ -8,7 +8,7 @@ Per ogni funzionalità sono indicati la priorità, i casi d'uso, i business flow
 
 - FI1.1 (MUST) -> casi d'uso: UC1 | business flow: BF1 | dati: ED2
 - FI1.2 (MUST) -> casi d'uso: UC2 | business flow: BF1 | dati: ED2
-- FI1.3 (MUST) -> casi d'uso: UC3 | business flow: BF1, BF4 | dati: ED2, ED3
+- FI1.3 (MUST) -> casi d'uso: UC3 | business flow: BF1, BF4 | dati: ED2, ED3, ED4
 - FI1.4 (MUST) -> casi d'uso: UC4 | business flow: - | dati: ED2
 - FI1.5 (MUST) -> casi d'uso: UC4 | business flow: - | dati: ED2
 - FI1.6 (MUST) -> casi d'uso: UC4 | business flow: - | dati: ED2
@@ -16,7 +16,7 @@ Per ogni funzionalità sono indicati la priorità, i casi d'uso, i business flow
 - FI1.8 (MUST) -> casi d'uso: UC1, UC2 | business flow: - | dati: ED2
 - FI2.1 (MUST) -> casi d'uso: UC5 | business flow: BF1 | dati: ED1
 - FI2.2 (MUST) -> casi d'uso: UC6 | business flow: BF1 | dati: ED1
-- FI2.3 (MUST) -> casi d'uso: UC7 | business flow: BF1, BF4 | dati: ED1, ED3
+- FI2.3 (MUST) -> casi d'uso: UC7 | business flow: BF1, BF4 | dati: ED1, ED3, ED4
 - FI2.4 (MUST) -> casi d'uso: UC8 | business flow: - | dati: ED1
 - FI2.5 (MUST) -> casi d'uso: UC8 | business flow: - | dati: ED1
 - FI2.6 (MUST) -> casi d'uso: UC8 | business flow: - | dati: ED1
@@ -34,7 +34,7 @@ Per ogni funzionalità sono indicati la priorità, i casi d'uso, i business flow
 - FI4.2 (MUST) -> casi d'uso: UC13 | business flow: BF5 | dati: ED3
 - FI4.3 (MUST) -> casi d'uso: UC13 | business flow: BF5 | dati: ED3
 - FI4.4 (MUST) -> casi d'uso: UC13 | business flow: BF5 | dati: ED3
-- FI4.5 (MUST) -> casi d'uso: UC14 | business flow: BF4 | dati: ED3
+- FI4.5 (MUST) -> casi d'uso: UC14 | business flow: BF4 | dati: ED3, ED4
 - FI4.6 (MUST) -> casi d'uso: UC15 | business flow: BF4 | dati: ED3, ED4
 - FI4.7 (SHOULD) -> casi d'uso: UC16 | business flow: BF5 | dati: ED3
 - FI4.8 (NICE) -> casi d'uso: UC17 | business flow: - | dati: ED3
@@ -61,7 +61,7 @@ Qui c'è il collegamento al contrario: per ogni entità, le funzionalità e i ca
 - ED1 Docente -> funzionalità: FI2.1-FI2.7 | casi d'uso: UC5-UC8
 - ED2 Aula -> funzionalità: FI1.1-FI1.8, FI3.1, FI3.2, FI4.9 | casi d'uso: UC1, UC2, UC3, UC4, UC9, UC18
 - ED3 Prenotazione -> funzionalità: FI1.3, FI2.3, FI3.1-FI3.9, FI4.1-FI4.9 | casi d'uso: UC3, UC7, UC9-UC18
-- ED4 Serie ricorrente -> funzionalità: FI3.4, FI3.5, FI3.8, FI3.9, FI4.1, FI4.6 | casi d'uso: UC11, UC13, UC15
+- ED4 Serie ricorrente -> funzionalità: FI1.3, FI2.3, FI3.4, FI3.5, FI3.8, FI3.9, FI4.1, FI4.5, FI4.6 | casi d'uso: UC3, UC7, UC11, UC13, UC14, UC15
 - ED5 Archivio -> funzionalità: FI5.1-FI5.5 | casi d'uso: UC19
 
 ## 5.4 Interfaccia utente

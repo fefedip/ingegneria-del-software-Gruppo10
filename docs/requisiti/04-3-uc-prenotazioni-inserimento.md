@@ -17,7 +17,7 @@ Flusso principale:
 
 Flussi alternativi:
 
-* 3a. I dati non rispettano ED3.5-ED3.7: il sistema segnala l'errore e si torna al passo 2.
+* 3a. I dati non rispettano ED3.5-ED3.7, oppure la capienza minima non è un numero intero positivo: il sistema segnala l'errore e si torna al passo 2.
 * 4a. Nessuna aula è libera: il sistema mostra il messaggio "Nessuna aula disponibile".
 
 ### UC10 - Inserisci prenotazione singola
@@ -90,7 +90,7 @@ Flussi alternativi:
     * "Annulla" -> il caso d'uso finisce senza modifiche.
 * 5b. Tutte le occorrenze sono in conflitto: l'opzione "Inserisci solo le libere" non è disponibile.
 
-  * 5b.1 Viene stampato a schermo un messaggio di errore e viene annullata l'operazione
+  * 5b.1 Il sistema mostra un messaggio di errore e l'operazione viene annullata, senza modifiche all'archivio.
 * 7a. L'operatore non conferma: si torna al passo 2.
 
 ### UC12 - Verifica disponibilità (incluso)
@@ -110,4 +110,3 @@ Flusso principale:
 Flussi alternativi:
 
 * 1a. In caso di modifica (UC17), la prenotazione che si sta modificando non è considerata in conflitto con sé stessa.
-

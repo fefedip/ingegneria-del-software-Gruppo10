@@ -45,7 +45,7 @@ Restano fuori dal progetto l'accesso diretto dei docenti, l'autenticazione, l'us
 
 ## 1.6 Assunzioni
 
-- A1: L'e-mail del docente e il codice dell'aula fanno da identificativi e non si possono modificare dopo l'inserimento: per cambiarli bisogna eliminare il record e reinserirlo. Nel controllo di unicità maiuscole e minuscole sono considerate uguali.
+- A1: L'e-mail del docente e il codice dell'aula fanno da identificativi e non si possono modificare dopo l'inserimento: per cambiarli bisogna eliminare il record e reinserirlo, e così si perdono anche le prenotazioni collegate (A2). Nel controllo di unicità maiuscole e minuscole sono considerate uguali.
 - A2: Se si elimina un'aula o un docente vengono eliminate anche tutte le prenotazioni collegate (passate e future), dopo una conferma che dice quante prenotazioni future verranno cancellate. Non serve tenere uno storico delle prenotazioni.
 - A3: Non memorizziamo il numero di partecipanti per ogni prenotazione; la capienza viene usata soltanto come filtro nella ricerca delle aule.
 

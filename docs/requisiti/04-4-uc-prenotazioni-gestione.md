@@ -12,8 +12,8 @@ Flusso principale:
 
 1. L'operatore apre la sezione Prenotazioni.
 2. Il sistema mostra le prenotazioni di oggi, ordinate per ora di inizio.
-3. L'operatore imposta una data o un intervallo di date e, facoltativamente, un'aula o un docente.
-4. Il sistema mostra solo le prenotazioni che rispettano i filtri, ordinate per data e ora.
+3. L'operatore imposta uno o più filtri: una data o un intervallo di date, un'aula, un docente.
+4. Il sistema mostra solo le prenotazioni che rispettano tutti i filtri, ordinate per data e ora. Se non è indicata nessuna data ma c'è un filtro per aula o per docente, mostra le prenotazioni da oggi in poi (FI4.4).
 
 Flussi alternativi:
 
@@ -26,7 +26,7 @@ Flussi alternativi:
 * Requisiti: FI4.5
 * Relazioni: esteso da UC15.
 * Pre-condizioni: la prenotazione è presente in archivio ed è visualizzata (UC13 o UC16).
-* Post-condizioni: la prenotazione selezionata non è più presente in archivio.
+* Post-condizioni: la prenotazione selezionata non è più presente in archivio; se al punto 3a si passa a UC15, valgono invece le post-condizioni di UC15.
 
 Flusso principale:
 
@@ -141,4 +141,3 @@ Flusso principale:
 Flussi alternativi:
 
 * 2a. La scrittura fallisce (es. disco pieno o permessi insufficienti): il sistema mostra un messaggio di errore; i dati restano disponibili nell'applicazione.
-
