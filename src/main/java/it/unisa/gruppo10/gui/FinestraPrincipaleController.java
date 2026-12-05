@@ -57,15 +57,11 @@ public class FinestraPrincipaleController {
      * @brief Pulsante "Salva". Salva l'archivio sul file. Viene usato anche
      *        alla chiusura della finestra.
      *
-     *        Prima chiede a ServizioArchivio se il file originale era
-     *        danneggiato e, in quel caso, chiede all'operatore se
-     *        sovrascriverlo.
-     *
-     * @post Se il salvataggio riesce il
-     *       file contiene l'archivio attuale e compare un messaggio di
-     *       conferma. Se il file era danneggiato e l'operatore non conferma, il
-     *       file resta com'era. Se la scrittura non riesce compare un messaggio
-     *       di errore e i dati restano nel programma.
+     * @post se il file originale era danneggiato, l'operatore ha dovuto
+     *       confermare di sovrascriverlo; se non ha confermato, il file resta
+     *       com'era. Se il salvataggio riesce il file contiene l'archivio
+     *       attuale e compare un messaggio di conferma. Se la scrittura non
+     *       riesce compare un messaggio di errore e i dati restano nel programma.
      */
     @FXML
     public void salva() {
