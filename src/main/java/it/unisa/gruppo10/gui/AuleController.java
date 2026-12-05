@@ -42,7 +42,7 @@ public class AuleController {
     }
 
     /**
-     * @brief Pulsante "Modifica": apre il modulo con l'aula selezionata (UC2).
+     * @brief Pulsante "Modifica": apre il modulo con l'aula selezionata.
      * @post se l'operatore ha confermato, la tabella mostra l'aula con i nuovi
      *       dati; se ha annullato o non ha selezionato aule, l'archivio e la
      *       tabella sono come prima.
