@@ -6,7 +6,9 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 /**
- * @author Giada Primavera
+ * @file FasciaOraria.java
+ * @author Giada Primavera (scheletri classi)
+ * @author (implementazione)
  * @brief Il giorno e l'orario di una prenotazione.
  *
  * È immutabile: una volta creata e controllata resta valida, e per cambiare

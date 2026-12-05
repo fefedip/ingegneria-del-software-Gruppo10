@@ -1,7 +1,9 @@
 package it.unisa.gruppo10.modello;
 
 /**
- * @author Giada Primavera
+ * @file TipoAttivita.java
+ * @author Giada Primavera (scheletri classi)
+ * @author (implementazione)
  * @brief I tipi di attività che si possono svolgere in un'aula.
  *
  * È un'enumerazione: è il compilatore a impedire un tipo che non esiste.
