@@ -1,11 +1,13 @@
+/**
+ * @file Docente.java
+ * @author Giada Primavera (scheletri classi)
+ * @author (implementazione)
+ */
 package it.unisa.gruppo10.modello;
 
 import java.io.Serializable;
 
 /**
- * @file Docente.java
- * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
  * @brief I dati di un docente.
  *
  * Stessa idea di Aula: i vincoli si controllano nel costruttore e in

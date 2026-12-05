@@ -1,11 +1,13 @@
+/**
+ * @file Aula.java
+ * @author Giada Primavera (scheletri classi)
+ * @author (implementazione)
+ */
 package it.unisa.gruppo10.modello;
 
 import java.io.Serializable;
 
 /**
- * @file Aula.java
- * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
  * @brief I dati di un'aula del dipartimento.
  * 
  * Controlla i vincoli di ED2 nel costruttore e in modifica(): se un dato è

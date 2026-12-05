@@ -1,3 +1,8 @@
+/** 
+ * @file FasciaOraria.java
+ * @author Giada Primavera (scheletri classi)
+ * @author (implementazione)
+ */
 package it.unisa.gruppo10.modello;
 
 import java.io.Serializable;
@@ -6,9 +11,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 /**
- * @file FasciaOraria.java
- * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
  * @brief Il giorno e l'orario di una prenotazione.
  *
  * È immutabile: una volta creata e controllata resta valida, e per cambiare
