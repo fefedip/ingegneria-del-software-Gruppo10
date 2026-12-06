@@ -43,7 +43,22 @@ public class Docente implements Serializable {
      *         controlla Archivio.
      */
     public Docente(String email, String nome, String cognome) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        if(email==null||email.trim().isEmpty()||email.trim().length()>EMAIL_MAX_LUNGHEZZA||!email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")){
+            throw new DatiNonValidiException("email","L'e-mail è obbligatoria, deve avere formato nome@dominio.estensione ed essere lunga al massimo " + 
+            EMAIL_MAX_LUNGHEZZA + " caratteri");
+        }
+        if(nome==null||nome.trim().isEmpty()||nome.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("nome","Il nome è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+        if(cognome==null||cognome.trim().isEmpty()||cognome.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("cognome","Il cognome è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+
+        this.email=email.trim();
+        this.nome=nome.trim();
+        this.cognome=cognome.trim();
     }
 
     /**
@@ -56,7 +71,17 @@ public class Docente implements Serializable {
      *         il docente resta esattamente com'era.
      */
     public void modifica(String nome, String cognome) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        if(nome==null||nome.trim().isEmpty()||nome.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("nome","Il nome è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+        if(cognome==null||cognome.trim().isEmpty()||cognome.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("cognome","Il cognome è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+
+        this.nome=nome.trim();
+        this.cognome=cognome.trim();
     }
 
     /**
@@ -64,7 +89,7 @@ public class Docente implements Serializable {
      * @return l'e-mail, così come è stata inserita.
      */
     public String getEmail() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.email;
     }
 
     /**
@@ -72,7 +97,7 @@ public class Docente implements Serializable {
      * @return il nome.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.nome;
     }
 
     /**
@@ -80,7 +105,7 @@ public class Docente implements Serializable {
      * @return il cognome.
      */
     public String getCognome() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.cognome;
     }
 
     /**
@@ -90,7 +115,13 @@ public class Docente implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(this==o) return true;
+        if(o==null) return false;
+        if(this.getClass() != o.getClass()) return false;
+
+        Docente d=(Docente) o;
+
+        return this.email.equalsIgnoreCase(d.getEmail());
     }
 
     /**
@@ -100,6 +131,7 @@ public class Docente implements Serializable {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        int hash=31*email.toLowerCase().hashCode();
+        return hash;
     }
 }
