@@ -1,7 +1,7 @@
 /**
  * @file Docente.java
- * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
+ * @author Giada Primavera (scheletro classe)
+ * @author Giada Primavera (implementazione classe)
  */
 package it.unisa.gruppo10.modello;
 
