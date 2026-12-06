@@ -1,0 +1,5 @@
+<map id="it.unisa.gruppo10.persistenza.PersistenzaArchivio" name="it.unisa.gruppo10.persistenza.PersistenzaArchivio">
+<area shape="rect" id="Node000001" title="Salva l&#39;archivio su un supporto permanente e lo rilegge." alt="" coords="5,5,223,50"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1gruppo10_1_1persistenza_1_1PersistenzaSerializzata.html" title="Salva l&#39;archivio in un file con la serializzazione di Java." alt="" coords="5,98,223,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,64,116,99,112,97,112,68"/>
+</map>

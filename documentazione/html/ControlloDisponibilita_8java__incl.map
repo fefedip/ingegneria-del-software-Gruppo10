@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/gruppo10/servizi/ControlloDisponibilita.java" name="src/main/java/it/unisa/gruppo10/servizi/ControlloDisponibilita.java">
+<area shape="rect" id="Node000001" title="Classe dei servizi che verifica la disponibilità di aula e docente." alt="" coords="168,5,478,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,201,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,50,171,94,169,89,268,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="225,98,421,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="325,48,325,84,321,81,321,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="444,106,546,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="365,48,459,99,454,99,364,53"/>
+</map>

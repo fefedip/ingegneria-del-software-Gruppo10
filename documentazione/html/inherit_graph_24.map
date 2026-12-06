@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,168,103,196"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1Archivio.html" title="Contiene tutte le aule, i docenti e le prenotazioni." alt="" coords="165,5,360,50"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="68,154,101,106,124,81,149,60,173,49,170,53,152,65,127,85,105,109,73,156"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1Aula.html" title="I dati di un&#39;aula del dipartimento." alt="" coords="151,74,375,102"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="80,156,112,132,150,111,183,100,179,104,152,115,115,136,84,160"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1Docente.html" title="I dati di un docente." alt="" coords="165,125,360,170"/>
+<area shape="poly" id="edge8_Node000000_Node000003" title=" " alt="" coords="117,169,167,162,163,166,119,174"/>
+<area shape="rect" id="Node000004" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1FasciaOraria.html" title="Il giorno e l&#39;orario di una prenotazione." alt="" coords="165,195,360,239"/>
+<area shape="poly" id="edge9_Node000000_Node000004" title=" " alt="" coords="117,190,167,199,163,202,119,195"/>
+<area shape="rect" id="Node000005" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html" title="Rappresenta l&#39;occupazione di un&#39;aula da parte di un docente in una fascia oraria." alt="" coords="165,264,360,309"/>
+<area shape="poly" id="edge10_Node000000_Node000005" title=" " alt="" coords="82,203,116,227,152,249,181,263,175,264,149,254,113,232,83,209"/>
+<area shape="rect" id="Node000006" href="$classit_1_1unisa_1_1gruppo10_1_1modello_1_1SerieRicorrente.html" title="Rappresenta la regola di ripetizione di una prenotazione ricorrente." alt="" coords="165,333,360,378"/>
+<area shape="poly" id="edge11_Node000000_Node000006" title=" " alt="" coords="68,208,102,265,125,294,152,319,173,333,167,333,149,323,121,298,98,268,67,213"/>
+</map>

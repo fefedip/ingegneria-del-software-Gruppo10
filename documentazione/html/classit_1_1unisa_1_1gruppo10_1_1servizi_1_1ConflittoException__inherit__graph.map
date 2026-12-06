@@ -1,0 +1,5 @@
+<map id="it.unisa.gruppo10.servizi.ConflittoException" name="it.unisa.gruppo10.servizi.ConflittoException">
+<area shape="rect" id="Node000001" title="Lanciata quando una prenotazione singola o una modifica si sovrappone ad altre già presenti." alt="" coords="5,81,191,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="55,5,141,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,47,101,81,95,79,96,51"/>
+</map>

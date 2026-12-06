@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/gruppo10/servizi/StatisticheOccupazione.java" name="src/main/java/it/unisa/gruppo10/servizi/StatisticheOccupazione.java">
+<area shape="rect" id="Node000001" title="Classe dei servizi che calcola le statistiche di occupazione settimanale delle aule." alt="" coords="197,5,404,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,115,201,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,67,161,110,158,105,238,68"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="224,124,376,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="302,66,303,109,298,106,298,70"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="400,124,502,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="347,65,421,115,416,115,346,70"/>
+</map>

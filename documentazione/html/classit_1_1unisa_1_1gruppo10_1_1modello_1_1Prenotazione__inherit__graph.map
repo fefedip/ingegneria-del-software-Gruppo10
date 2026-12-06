@@ -1,0 +1,5 @@
+<map id="it.unisa.gruppo10.modello.Prenotazione" name="it.unisa.gruppo10.modello.Prenotazione">
+<area shape="rect" id="Node000001" title="Rappresenta l&#39;occupazione di un&#39;aula da parte di un docente in una fascia oraria." alt="" coords="5,81,201,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,152,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,47,105,81,101,79,101,51"/>
+</map>

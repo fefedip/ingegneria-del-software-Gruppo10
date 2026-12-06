@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/gruppo10/servizi/ConflittoException.java" name="src/main/java/it/unisa/gruppo10/servizi/ConflittoException.java">
+<area shape="rect" id="Node000001" title="Eccezione del package servizi lanciata quando una prenotazione genera conflitti." alt="" coords="97,5,386,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,142,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,50,115,93,113,88,194,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="166,98,317,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,48,244,84,239,81,240,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="340,98,442,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="282,48,357,90,351,90,280,53"/>
+</map>

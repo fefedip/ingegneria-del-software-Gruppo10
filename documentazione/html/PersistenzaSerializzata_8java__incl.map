@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/gruppo10/persistenza/PersistenzaSerializzata.java" name="src/main/java/it/unisa/gruppo10/persistenza/PersistenzaSerializzata.java">
+<area shape="rect" id="Node000001" title="Implementazione della persistenza che salva e rilegge l&#39;archivio su file tramite serializzazione Java..." alt="" coords="167,5,375,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,115,201,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,67,154,109,151,105,217,68"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="225,124,317,151"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,66,273,109,269,106,269,70"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="341,124,489,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="316,65,387,115,381,115,314,70"/>
+</map>

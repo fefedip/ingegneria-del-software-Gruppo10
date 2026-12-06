@@ -1,0 +1,7 @@
+<map id="src/main/java/it/unisa/gruppo10/modello/Archivio.java" name="src/main/java/it/unisa/gruppo10/modello/Archivio.java">
+<area shape="rect" id="Node000001" title="Classe del modello che contiene tutte le aule, i docenti e le prenotazioni." alt="" coords="35,5,268,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,151,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,49,102,88,98,84,130,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,98,277,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,48,206,86,201,86,170,53"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$interfaceit_1_1unisa_1_1gruppo10_1_1persistenza_1_1PersistenzaArchivio.html" title="Salva l&#39;archivio su un supporto permanente e lo rilegge." alt="" coords="5,5,223,50"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1gruppo10_1_1persistenza_1_1PersistenzaSerializzata.html" title="Salva l&#39;archivio in un file con la serializzazione di Java." alt="" coords="271,5,488,50"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="239,25,273,28,267,28,239,30"/>
+</map>

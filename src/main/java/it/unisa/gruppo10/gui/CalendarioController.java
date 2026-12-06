@@ -15,14 +15,7 @@ import javafx.fxml.FXML;
 
 /**
  * @brief Controller della vista calendario settimanale di un'aula o di un
- *        docente
- *
- *        Le prenotazioni della settimana le prende da
- *        GestorePrenotazioni.cerca(),
- *        con l'aula o il docente e le date della settimana. Per la
- *        cancellazione usa
- *        gli stessi metodi della scheda Prenotazioni, così la regola sta in un
- *        posto solo.
+ *        docente.
  */
 public class CalendarioController {
 
@@ -40,6 +33,8 @@ public class CalendarioController {
      * @param[in] gestoreAule il servizio delle aule, per scegliere l'aula.
      * @param[in] gestoreDocenti il servizio dei docenti, per scegliere il docente.
      * @pre i parametri non sono null.
+     * @post gli elenchi mostrano le aule e i docenti; la griglia è vuota finché
+     *       l'operatore non sceglie.
      */
     public void inizializza(GestorePrenotazioni gestore, GestoreAule gestoreAule,
             GestoreDocenti gestoreDocenti) {

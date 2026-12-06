@@ -1,8 +1,19 @@
+#Separo i file messi nei git ignore per semplificare la lettura di un eventuale lettore della repo e dei miei compagni
+
+#Maven
 /target/
 *.class
+
+#Log o avvisi di documentazione
 *.log
+documentazione/avvisi.txt
+
+
+# File degli editor
 .idea/
 *.iml
 .vscode/
+
+# File di sistema 
 .DS_Store
 Thumbs.db

@@ -1,0 +1,7 @@
+<map id="src/main/java/it/unisa/gruppo10/modello/Prenotazione.java" name="src/main/java/it/unisa/gruppo10/modello/Prenotazione.java">
+<area shape="rect" id="Node000001" title="Classe del modello che rappresenta una prenotazione di un&#39;aula universitaria." alt="" coords="40,5,305,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,151,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,49,106,90,103,85,145,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,98,360,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,48,243,88,238,87,197,53"/>
+</map>

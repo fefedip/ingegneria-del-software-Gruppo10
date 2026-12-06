@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/gruppo10/gui/App.java" name="src/main/java/it/unisa/gruppo10/gui/App.java">
+<area shape="rect" id="Node000001" title="Questa è la classe di avvio: crea e collega gli oggetti del programma e apre la finestra principale." alt="" coords="236,5,408,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,50,167,94,165,89,266,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="214,106,430,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="324,48,324,92,320,89,320,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="454,106,598,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="371,48,485,100,480,100,370,53"/>
+</map>
