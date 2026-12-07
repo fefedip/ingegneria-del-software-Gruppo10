@@ -43,7 +43,7 @@ public class Docente implements Serializable {
      *         controlla Archivio.
      */
     public Docente(String email, String nome, String cognome) throws DatiNonValidiException {
-        if(email==null||email.trim().isEmpty()||email.trim().length()>EMAIL_MAX_LUNGHEZZA||!email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")){
+        if(email==null||email.trim().isEmpty()||email.trim().length()>EMAIL_MAX_LUNGHEZZA||!email.trim().matches("[^@\\s.]+(\\.[^@\\s.]+)*@[^@\\s.]+(\\.[^@\\s.]+)+")){
             throw new DatiNonValidiException("email","L'e-mail è obbligatoria, deve avere formato nome@dominio.estensione ed essere lunga al massimo " + 
             EMAIL_MAX_LUNGHEZZA + " caratteri");
         }
