@@ -2,24 +2,28 @@
  * @file AnteprimaSerie.java
  * @brief Classe dei servizi che raccoglie l'esito della verifica di una serie.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author (implementazione) Federico Di Prete
  */
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Prenotazione;
 import it.unisa.gruppo10.modello.SerieRicorrente;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @brief Riepilogo e stato di disponibilità di una serie ricorrente prima del salvataggio.
+ * @brief Riepilogo e stato di disponibilità di una serie ricorrente prima del
+ *        salvataggio.
  *
- * Raccoglie le date libere, i conflitti trovati e i dati di riepilogo
- * prima del salvataggio definitivo. Permette di gestire l'inserimento in
- * due fasi tramite GestorePrenotazioni.preparaSerie() e confermaSerie(),
- * consentendo all'operatore di controllare l'esito e confermare prima
- * di modificare l'archivio.
+ *        Raccoglie le date libere, i conflitti trovati e i dati di riepilogo
+ *        prima del salvataggio definitivo. Permette di gestire l'inserimento in
+ *        due fasi tramite GestorePrenotazioni.preparaSerie() e confermaSerie(),
+ *        consentendo all'operatore di controllare l'esito e confermare prima
+ *        di modificare l'archivio.
  *
- * @invariant `getSerie() != null && getLibere() != null && getConflitti() != null`
+ * @invariant `getSerie() != null && getLibere() != null && getConflitti() !=
+ *            null`
  *            serie, libere e conflitti non sono null.
  * 
  * @see GestorePrenotazioni::preparaSerie
@@ -27,9 +31,9 @@ import java.util.List;
  */
 public class AnteprimaSerie {
 
-    private final SerieRicorrente serie; ///< La serie verificata.
-    private final List<Prenotazione> libere; ///< Le occorrenze senza conflitti, in ordine di data.
-    private final List<Conflitto> conflitti; ///< I conflitti delle occorrenze occupate.
+    private final SerieRicorrente serie; /// < La serie verificata.
+    private final List<Prenotazione> libere; /// < Le occorrenze senza conflitti, in ordine di data.
+    private final List<Conflitto> conflitti; /// < I conflitti delle occorrenze occupate.
 
     /**
      * @brief Crea l'anteprima.
@@ -42,9 +46,10 @@ public class AnteprimaSerie {
      *       l'invariante. Modificare le liste passate dopo la costruzione non
      *       cambia l'anteprima.
      */
-    public AnteprimaSerie(SerieRicorrente serie, List<Prenotazione> libere,
-            List<Conflitto> conflitti) {
-        throw new UnsupportedOperationException("Da implementare");
+    public AnteprimaSerie(SerieRicorrente serie, List<Prenotazione> libere, List<Conflitto> conflitti) {
+        this.serie = serie;
+        this.libere = new ArrayList<>(libere);
+        this.conflitti = new ArrayList<>(conflitti);
     }
 
     /**
@@ -89,7 +94,8 @@ public class AnteprimaSerie {
     }
 
     /**
-     * @brief Restituisce il numero di occorrenze che verranno inserite, per il riepilogo.
+     * @brief Restituisce il numero di occorrenze che verranno inserite, per il
+     *        riepilogo.
      * @return `getLibere().size()`: il numero di occorrenze libere, 0 se sono
      *         tutte in conflitto.
      */
