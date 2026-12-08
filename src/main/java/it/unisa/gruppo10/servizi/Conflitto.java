@@ -2,6 +2,7 @@
  * @file Conflitto.java
  * @brief Classe dei servizi che descrive un conflitto tra due prenotazioni.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Francesco Gargiulo (implementazione)
  */
 package it.unisa.gruppo10.servizi;
 
@@ -37,7 +38,11 @@ public class Conflitto {
      *      getMotivo() == motivo` e il conflitto rispetta l'invariante.
      */
     public Conflitto(Prenotazione candidata, Prenotazione esistente, MotivoConflitto motivo) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (candidata == null || esistente == null || motivo == null)
+            throw new IllegalArgumentException("Candidata, esistente e motivo non possono essere null.");
+        this.candidata = candidata;
+        this.esistente = esistente;
+        this.motivo = motivo;
     }
 
     /**
@@ -45,7 +50,7 @@ public class Conflitto {
      * @return la prenotazione candidata ricevuta dal costruttore, mai null.
      */
     public Prenotazione getCandidata() {
-        throw new UnsupportedOperationException("Da implementare");
+        return candidata;
     }
 
     /**
@@ -53,7 +58,7 @@ public class Conflitto {
      * @return la prenotazione esistente ricevuta dal costruttore, mai null.
      */
     public Prenotazione getEsistente() {
-        throw new UnsupportedOperationException("Da implementare");
+        return esistente;
     }
 
     /**
@@ -61,6 +66,6 @@ public class Conflitto {
      * @return il motivo (aula occupata o docente impegnato), mai null.
      */
     public MotivoConflitto getMotivo() {
-        throw new UnsupportedOperationException("Da implementare");
+        return motivo;
     }
 }
