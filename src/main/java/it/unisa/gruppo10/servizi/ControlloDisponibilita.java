@@ -2,12 +2,14 @@
  * @file ControlloDisponibilita.java
  * @brief Classe dei servizi che verifica la disponibilità di aula e docente.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Francesco Gargiulo (implementazione)
  */
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Archivio;
 import it.unisa.gruppo10.modello.Prenotazione;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * @brief Verifica la disponibilità di aula e docente.
@@ -30,7 +32,9 @@ public class ControlloDisponibilita {
      *       nell'archivio ricevuto.
      */
     public ControlloDisponibilita(Archivio archivio) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(archivio == null)
+            throw new IllegalArgumentException("L'archivio non può essere nullo");
+        this.archivio = archivio;
     }
 
     /**
@@ -57,6 +61,20 @@ public class ControlloDisponibilita {
      * @see it.unisa.gruppo10.modello.FasciaOraria::sovrapponeA
      */
     public List<Conflitto> trovaConflitti(Prenotazione candidata, Prenotazione daIgnorare) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(candidata == null)
+            throw new IllegalArgumentException("La prenotazione da verificare non può essere nulla");
+        List<Conflitto> conflitti = new ArrayList<>();
+        for (Prenotazione esistente : archivio.getPrenotazioni()) {
+            if (daIgnorare == null || !esistente.equals(daIgnorare)) {
+                if (candidata.getFascia().sovrapponeA(esistente.getFascia())) {
+                    if (candidata.getAula().equals(esistente.getAula())) {
+                        conflitti.add(new Conflitto(candidata, esistente, MotivoConflitto.AULA_OCCUPATA));
+                    } else if (candidata.getDocente().equals(esistente.getDocente())) {
+                        conflitti.add(new Conflitto(candidata, esistente, MotivoConflitto.DOCENTE_IMPEGNATO));
+                    }
+                }
+            }
+        }
+        return conflitti;
     }
 }
