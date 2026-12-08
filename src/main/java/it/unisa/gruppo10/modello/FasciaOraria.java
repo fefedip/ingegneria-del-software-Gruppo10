@@ -1,7 +1,7 @@
 /** 
  * @file FasciaOraria.java
  * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
+ * @author Francesco Gargiulo (implementazione)
  */
 package it.unisa.gruppo10.modello;
 
@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.DayOfWeek;
 
 /**
  * @brief Il giorno e l'orario di una prenotazione.
@@ -49,9 +50,22 @@ public final class FasciaOraria implements Serializable {
      *         (campo "oraInizio" o "oraFine"). In questo caso la fascia non
      *         viene creata.
      */
-    public FasciaOraria(LocalDate data, LocalTime oraInizio, LocalTime oraFine)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public FasciaOraria(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws DatiNonValidiException {
+        if (data == null) 
+            throw new DatiNonValidiException("data", "La data è obbligatoria.");       
+        if (oraInizio == null) 
+            throw new DatiNonValidiException("oraInizio", "L'ora di inizio è obbligatoria.");
+        if (oraFine == null) 
+            throw new DatiNonValidiException("oraFine", "L'ora di fine è obbligatoria.");
+        if (data.getDayOfWeek() == DayOfWeek.SATURDAY || data.getDayOfWeek() == DayOfWeek.SUNDAY) 
+            throw new DatiNonValidiException("data", "Le prenotazioni sono consentite solo dal lunedì al venerdì.");
+        if (oraInizio.getMinute() != 30 || oraInizio.isBefore(INIZIO_GIORNATA) || !oraInizio.isBefore(FINE_GIORNATA)) 
+            throw new DatiNonValidiException("oraInizio", "L'ora di inizio deve essere un orario 'e mezza' tra le 08:30 e le 17:30.");
+        if (oraFine.getMinute() != 30 || !oraFine.isAfter(oraInizio) || oraFine.isAfter(FINE_GIORNATA)) 
+            throw new DatiNonValidiException("oraFine", "L'ora di fine deve essere un orario 'e mezza' successivo all'inizio ed entro le 18:30.");
+        this.data = data;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
     }
 
     /**
@@ -63,7 +77,9 @@ public final class FasciaOraria implements Serializable {
      * @pre altra non è null.
      */
     public boolean sovrapponeA(FasciaOraria altra) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (altra == null)
+            throw new IllegalArgumentException("La fascia oraria da confrontare non può essere nulla.");
+        return this.data.equals(altra.data) && this.oraInizio.isBefore(altra.oraFine) && altra.oraInizio.isBefore(this.oraFine);
     }
 
     /**
@@ -71,7 +87,7 @@ public final class FasciaOraria implements Serializable {
      * @return il momento in cui inizia la fascia.
      */
     public LocalDateTime getInizio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return LocalDateTime.of(this.data, this.oraInizio);
     }
 
     /**
@@ -79,7 +95,7 @@ public final class FasciaOraria implements Serializable {
      * @return il numero di ore, sempre intero tra 1 e 10.
      */
     public int getDurataOre() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.oraFine.getHour() - this.oraInizio.getHour();
     }
 
     /**
@@ -87,7 +103,7 @@ public final class FasciaOraria implements Serializable {
      * @return la data.
      */
     public LocalDate getData() {
-        throw new UnsupportedOperationException("Da implementare");
+        return data;
     }
 
     /**
@@ -95,7 +111,7 @@ public final class FasciaOraria implements Serializable {
      * @return l'ora di inizio.
      */
     public LocalTime getOraInizio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return oraInizio;
     }
 
     /**
@@ -103,6 +119,6 @@ public final class FasciaOraria implements Serializable {
      * @return l'ora di fine.
      */
     public LocalTime getOraFine() {
-        throw new UnsupportedOperationException("Da implementare");
+        return oraFine;
     }
 }
