@@ -1,3 +1,9 @@
+/**
+ * @file ConflittoTest.java
+ * @brief Test JUnit della classe Conflitto.
+ * @author Francesco Gargiulo
+ */
+
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Aula;
@@ -23,7 +29,6 @@ public class OccupazioneAulaTest {
 
         assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(null, 5));
         assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(aula, -1));
-        assertThrows(IllegalArgumentException.class,
-                () -> new OccupazioneAula(aula, StatisticheOccupazione.ORE_SETTIMANALI + 1));
+        assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(aula, StatisticheOccupazione.ORE_SETTIMANALI + 1));
     }
 }

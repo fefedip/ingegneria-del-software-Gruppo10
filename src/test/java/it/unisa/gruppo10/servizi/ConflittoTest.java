@@ -1,3 +1,9 @@
+/**
+ * @file ConflittoTest.java
+ * @brief Test JUnit della classe Conflitto.
+ * @author Francesco Gargiulo
+ */
+
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Aula;

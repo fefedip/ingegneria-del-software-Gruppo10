@@ -1,3 +1,9 @@
+/**
+ * @file ControlloDisponibilitaTest.java
+ * @brief Test JUnit della classe ControlloDisponibilita.
+ * @author Francesco Gargiulo
+ */
+
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Archivio;

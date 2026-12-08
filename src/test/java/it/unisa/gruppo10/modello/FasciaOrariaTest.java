@@ -1,3 +1,9 @@
+/**
+ * @file FasciaOrariaTest.java
+ * @brief Test JUnit della classe FasciaOraria.
+ * @author Francesco Gargiulo
+ */
+
 package it.unisa.gruppo10.modello;
 
 import java.time.LocalDate;
