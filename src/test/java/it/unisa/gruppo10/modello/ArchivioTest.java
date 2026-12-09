@@ -233,8 +233,8 @@ public class ArchivioTest {
     private Prenotazione creaPrenotazione(Aula aula, Docente docente, int oraInizio) throws DatiNonValidiException {
         FasciaOraria fascia = new FasciaOraria(
             LocalDate.of(2026, 12, 15),
-            LocalTime.of(oraInizio, 0),
-            LocalTime.of(oraInizio + 2, 0)
+            LocalTime.of(oraInizio, 30),
+            LocalTime.of(oraInizio + 2, 30)
         );
         return new Prenotazione(
             aula,

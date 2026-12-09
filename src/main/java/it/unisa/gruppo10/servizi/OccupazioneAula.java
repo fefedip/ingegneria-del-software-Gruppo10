@@ -2,6 +2,7 @@
  * @file OccupazioneAula.java
  * @brief Classe dei servizi che rappresenta le statistiche di occupazione settimanale di un'aula.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Francesco Gargiulo (implementazione)
  */
 
 package it.unisa.gruppo10.servizi;
@@ -28,7 +29,10 @@ public class OccupazioneAula {
      * @post `getAula() == aula && getOrePrenotate() == orePrenotate`
      */
     public OccupazioneAula(Aula aula, int orePrenotate) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (aula == null || orePrenotate < 0 || orePrenotate > StatisticheOccupazione.ORE_SETTIMANALI)
+            throw new IllegalArgumentException("Aula non valida o ore prenotate fuori intervallo.");   
+        this.aula = aula;
+        this.orePrenotate = orePrenotate;
     }
 
     /**
@@ -36,7 +40,7 @@ public class OccupazioneAula {
      * @return l'aula a cui si riferisce l'occupazione.
      */
     public Aula getAula() {
-        throw new UnsupportedOperationException("Da implementare");
+        return aula;
     }
 
     /**
@@ -44,7 +48,7 @@ public class OccupazioneAula {
      * @return il numero di ore prenotate.
      */
     public int getOrePrenotate() {
-        throw new UnsupportedOperationException("Da implementare");
+        return orePrenotate;
     }
 
     /**
@@ -53,6 +57,6 @@ public class OccupazioneAula {
      *         compresa tra 0.0 e 100.0.
      */
     public double getPercentuale() {
-        throw new UnsupportedOperationException("Da implementare");
+        return (orePrenotate * 100.0) / StatisticheOccupazione.ORE_SETTIMANALI;
     }
 }
