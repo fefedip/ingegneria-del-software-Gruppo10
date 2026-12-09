@@ -43,7 +43,7 @@ public class ArchivioTest {
         assertThrows(UnsupportedOperationException.class, () -> archivio.getPrenotazioni().clear());
     }
 
-    //test aule
+    // test aule
     @Test
     public void testAggiungiECercaAula() throws DatiNonValidiException {
         Aula aula = creaAula("F3");
@@ -72,11 +72,6 @@ public class ArchivioTest {
     }
 
     @Test
-    public void testAggiungiAulaNullLanciaEccezione() {
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiAula(null));
-    }
-
-    @Test
     public void testRimuoviAulaRimuoveAncheLeSuePrenotazioni() throws DatiNonValidiException {
         Aula aulaDaRimuovere = creaAula("F3");
         Aula altraAula = creaAula("P4");
@@ -99,12 +94,7 @@ public class ArchivioTest {
         assertTrue(archivio.getPrenotazioni().contains(p2));
     }
 
-    @Test
-    public void testRimuoviAulaNullLanciaEccezione() {
-        assertThrows(IllegalArgumentException.class, () -> archivio.rimuoviAula(null));
-    }
-
-    //test docenti
+    // test docenti
     @Test
     public void testAggiungiECercaDocente() throws DatiNonValidiException {
         Docente docente = creaDocente("m.rossi@unisa.it");
@@ -133,11 +123,6 @@ public class ArchivioTest {
     }
 
     @Test
-    public void testAggiungiDocenteNullLanciaEccezione() {
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiDocente(null));
-    }
-
-    @Test
     public void testRimuoviDocenteRimuoveAncheLeSuePrenotazioni() throws DatiNonValidiException {
         Aula aula = creaAula("F3");
         Docente docenteDaRimuovere = creaDocente("m.rossi@unisa.it");
@@ -160,12 +145,7 @@ public class ArchivioTest {
         assertTrue(archivio.getPrenotazioni().contains(p2));
     }
 
-    @Test
-    public void testRimuoviDocenteNullLanciaEccezione() {
-        assertThrows(IllegalArgumentException.class, () -> archivio.rimuoviDocente(null));
-    }
-
-    //test prenotazioni
+    // test prenotazioni
     @Test
     public void testAggiungiERimuoviSingolaPrenotazione() throws DatiNonValidiException {
         Aula aula = creaAula("F3");
@@ -186,40 +166,6 @@ public class ArchivioTest {
         assertFalse(archivio.getPrenotazioni().contains(primaOccorrenza));
         assertTrue(archivio.getPrenotazioni().contains(secondaOccorrenza));
     }
-
-    @Test
-    public void testAggiungiPrenotazionePrecondizioniViolate() throws DatiNonValidiException {
-        Aula aulaInArchivio = creaAula("F3");
-        Aula aulaEsterna = creaAula("P9");
-        Docente docenteInArchivio = creaDocente("m.rossi@unisa.it");
-        Docente docenteEsterno = creaDocente("esterno@unisa.it");
-
-        archivio.aggiungiAula(aulaInArchivio);
-        archivio.aggiungiDocente(docenteInArchivio);
-
-        Prenotazione valida = creaPrenotazione(aulaInArchivio, docenteInArchivio, 9);
-        archivio.aggiungiPrenotazione(valida);
-
-        // 1. Prenotazione null
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiPrenotazione(null));
-
-        // 2. Stessa istanza già presente
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiPrenotazione(valida));
-
-        // 3. Aula non presente in archivio
-        Prenotazione conAulaEsterna = creaPrenotazione(aulaEsterna, docenteInArchivio, 11);
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiPrenotazione(conAulaEsterna));
-
-        // 4. Docente non presente in archivio
-        Prenotazione conDocenteEsterno = creaPrenotazione(aulaInArchivio, docenteEsterno, 13);
-        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiPrenotazione(conDocenteEsterno));
-    }
-
-    @Test
-    public void testRimuoviPrenotazioneNullLanciaEccezione() {
-        assertThrows(IllegalArgumentException.class, () -> archivio.rimuoviPrenotazione(null));
-    }
-
 
     // metodi di supporto per creare gli oggetti di prova
     private Aula creaAula(String codice) throws DatiNonValidiException {
