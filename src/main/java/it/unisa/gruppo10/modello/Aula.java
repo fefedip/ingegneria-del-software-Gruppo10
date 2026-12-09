@@ -1,7 +1,7 @@
 /**
  * @file Aula.java
- * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
+ * @author Giada Primavera (scheletro classe)
+ * @author Giada Primavera (implementazione classe)
  */
 package it.unisa.gruppo10.modello;
 
@@ -58,9 +58,33 @@ public class Aula implements Serializable {
      *         viene creata. L'unicità del codice la controlla Archivio.
      * 
      */
-    public Aula(String codice, String nome, String edificio, int piano, int capienza)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException {
+            if(codice==null||codice.trim().length() > CODICE_MAX_LUNGHEZZA || !codice.trim().matches("[A-Za-z0-9]+")){
+                throw new DatiNonValidiException("codice","Il codice è obbligatorio, può contenere solo lettere e cifre ed è lungo al massimo " + 
+                CODICE_MAX_LUNGHEZZA + " caratteri."); 
+            }
+            if(nome==null||nome.trim().isEmpty()||nome.trim().length()>TESTO_MAX_LUNGHEZZA){
+                throw new DatiNonValidiException("nome","Il nome è obbligatorio e può essere lungo al massimo " + 
+                TESTO_MAX_LUNGHEZZA + " caratteri.");
+            }
+            if(edificio==null||edificio.trim().isEmpty()||edificio.trim().length()>TESTO_MAX_LUNGHEZZA){
+                throw new DatiNonValidiException("edificio","L'edificio è obbligatorio e può essere lungo al massimo " + 
+                TESTO_MAX_LUNGHEZZA + " caratteri.");
+            }
+            if(PIANO_MIN>piano|| piano>PIANO_MAX){
+                throw new DatiNonValidiException("piano","Il piano deve essere un numero intero compreso tra " + 
+                PIANO_MIN + " e " + PIANO_MAX + ".");
+            }
+            if(CAPIENZA_MIN>capienza|| capienza>CAPIENZA_MAX){
+                throw new DatiNonValidiException("capienza","La capienza deve essere un numero intero compreso tra " + 
+                CAPIENZA_MIN + " e " + CAPIENZA_MAX + ".");
+            }
+
+            this.codice=codice.trim();
+            this.nome=nome.trim();
+            this.edificio=edificio.trim();
+            this.piano=piano;
+            this.capienza=capienza; 
     }
 
     /**
@@ -76,9 +100,28 @@ public class Aula implements Serializable {
      *         l'aula resta esattamente com'era (prima si controllano tutti i campi, 
      *         poi si assegnano).
      */
-    public void modifica(String nome, String edificio, int piano, int capienza)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public void modifica(String nome, String edificio, int piano, int capienza) throws DatiNonValidiException {
+        if(nome==null||nome.trim().isEmpty()||nome.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("nome","Il nome è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+        if(edificio==null||edificio.trim().isEmpty()||edificio.trim().length()>TESTO_MAX_LUNGHEZZA){
+            throw new DatiNonValidiException("edificio","L'edificio è obbligatorio e può essere lungo al massimo " + 
+            TESTO_MAX_LUNGHEZZA + " caratteri.");
+        }
+        if(PIANO_MIN>piano|| piano>PIANO_MAX){
+            throw new DatiNonValidiException("piano","Il piano deve essere un numero intero compreso tra " + 
+            PIANO_MIN + " e " + PIANO_MAX + ".");
+        }
+        if(CAPIENZA_MIN>capienza|| capienza>CAPIENZA_MAX){
+            throw new DatiNonValidiException("capienza","La capienza deve essere un numero intero compreso tra " + 
+            CAPIENZA_MIN + " e " + CAPIENZA_MAX + ".");
+        }
+        
+        this.nome=nome.trim();
+        this.edificio=edificio.trim();
+        this.piano=piano;
+        this.capienza=capienza;
     }
 
     /**
@@ -86,7 +129,7 @@ public class Aula implements Serializable {
      * @return il codice, così come è stato inserito.
      */
     public String getCodice() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.codice;
     }
 
     /**
@@ -94,7 +137,7 @@ public class Aula implements Serializable {
      * @return il nome.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.nome;
     }
 
     /**
@@ -102,7 +145,7 @@ public class Aula implements Serializable {
      * @return l'edificio.
      */
     public String getEdificio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.edificio;
     }
 
     /**
@@ -110,7 +153,7 @@ public class Aula implements Serializable {
      * @return il piano.
      */
     public int getPiano() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.piano;
     }
 
     /**
@@ -118,7 +161,7 @@ public class Aula implements Serializable {
      * @return il numero di posti.
      */
     public int getCapienza() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.capienza;
     }
 
     /**
@@ -128,7 +171,13 @@ public class Aula implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(this==o) return true;
+        if(o==null) return false;
+        if(this.getClass() != o.getClass()) return false;
+
+        Aula a=(Aula) o;
+
+        return this.codice.equalsIgnoreCase(a.getCodice());
     }
 
     /**
@@ -138,6 +187,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        int hash=31*codice.toLowerCase().hashCode();
+        return hash;
     }
 }

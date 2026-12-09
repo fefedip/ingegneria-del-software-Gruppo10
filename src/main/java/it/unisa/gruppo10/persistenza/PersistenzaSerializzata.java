@@ -2,14 +2,22 @@
  * @file PersistenzaSerializzata.java
  * @brief Implementazione della persistenza che salva e rilegge l'archivio su file tramite serializzazione Java.
  * @author commenti Doxygen: Luca Fruncillo
- * @author implementazione: da definire
+ * @author implementazione: Luca Fruncillo
  */
 
 package it.unisa.gruppo10.persistenza;
 
 import it.unisa.gruppo10.modello.Archivio;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+
 
 /**
  * @brief Salva l'archivio in un file con la serializzazione di Java.
@@ -39,7 +47,9 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      * @post la persistenza rispetta l'invariante ed è collegata al file ricevuto.
      */
     public PersistenzaSerializzata(File file) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        this.file = file;
+
     }
 
     /**
@@ -49,7 +59,9 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     @Override
     public boolean esiste() {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        return file.exists() && file.isFile();
+
     }
 
     /**
@@ -64,7 +76,22 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     @Override
     public Archivio carica() throws ArchivioCorrottoException {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Archivio a = null;
+
+        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+
+            a = (Archivio) ois.readObject();
+            
+            if (a == null) {
+                throw new ArchivioCorrottoException("Il file non contiene un archivio valido.", null);
+            }
+
+        }catch (IOException | ClassNotFoundException | ClassCastException ex){
+            throw new ArchivioCorrottoException("Impossibile leggere l'archivio dal file: " + file.getName(), ex);
+        }
+
+        return a;
     }
 
     /**
@@ -80,6 +107,18 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     @Override
     public void salva(Archivio archivio) throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        File parent = file.getParentFile();
+
+        if((parent != null) && (!parent.exists())) {
+            parent.mkdirs();
+        }
+
+        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
+            oos.writeObject(archivio);
+        }
+
+        
+        
     }
 }
