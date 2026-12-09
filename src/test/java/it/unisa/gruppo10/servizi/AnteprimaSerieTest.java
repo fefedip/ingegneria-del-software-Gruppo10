@@ -129,15 +129,6 @@ public class AnteprimaSerieTest {
         assertTrue(a.getLibere().isEmpty());
     }
 
-    @Test
-    public void tutteInConflitto_dateNull() throws DatiNonValidiException {
-        AnteprimaSerie a = new AnteprimaSerie(serie, new ArrayList<>(),
-                Arrays.asList(conflittoSu(occ4), conflittoSu(occ11), conflittoSu(occ18)));
-
-        assertNull(a.getPrimaData());
-        assertNull(a.getUltimaData());
-    }
-
     // ==================== INCAPSULAMENTO ====================
 
     @Test

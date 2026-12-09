@@ -106,27 +106,21 @@ public class AnteprimaSerie {
 
     /**
      * @brief Restituisce la data della prima occorrenza che verrà inserita.
-     * @return la data più piccola tra le occorrenze libere, se non ci sono
-     *         occorrenze libere restituisce null.
+     * @return la data più piccola tra le occorrenze libere.
      * @pre `!tutteInConflitto()` c'è almeno un'occorrenza libera.
      */
     public LocalDate getPrimaData() {
-        if (tutteInConflitto()) {
-            return null;
-        }
+
         return getLibere().get(0).getFascia().getInizio().toLocalDate();
     }
 
     /**
      * @brief Restituisce la data dell'ultima occorrenza che verrà inserita.
-     * @return la data più grande tra le occorrenze libere, se non ci sono
-     *         occorrenze libere restituisce null.
+     * @return la data più grande tra le occorrenze libere.
      * @pre `!tutteInConflitto()` c'è almeno un'occorrenza libera.
      */
     public LocalDate getUltimaData() {
-        if (tutteInConflitto()) {
-            return null;
-        }
+
         return getLibere().get(getLibere().size() - 1).getFascia().getInizio().toLocalDate();
     }
 }
