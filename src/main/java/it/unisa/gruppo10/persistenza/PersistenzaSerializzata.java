@@ -48,9 +48,6 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     public PersistenzaSerializzata(File file) {
         
-        if(file == null) {
-            throw new IllegalArgumentException("Il file non può essere null");
-        }
         this.file = file;
 
     }
@@ -110,10 +107,6 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     @Override
     public void salva(Archivio archivio) throws IOException {
-        
-        if(archivio == null) {
-            throw new IllegalArgumentException("L'archivio non può essere null");
-        }
 
         File parent = file.getParentFile();
 

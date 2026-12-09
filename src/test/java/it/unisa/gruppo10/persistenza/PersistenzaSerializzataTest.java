@@ -36,10 +36,6 @@ public class PersistenzaSerializzataTest {
    @TempDir
     Path tempDir; //crea una cartella temporanea isolata per ogni metodo @Test e la cancella in automatico alla fine
 
-   @Test
-    void testCostruttoreFileNull() {
-        assertThrows(IllegalArgumentException.class, () -> new PersistenzaSerializzata(null));
-    }
 
     @Test
     void testEsisteFileInesistente() {
@@ -54,14 +50,6 @@ public class PersistenzaSerializzataTest {
         PersistenzaSerializzata persistenza = new PersistenzaSerializzata(tempDir.toFile());
 
         assertFalse(persistenza.esiste());
-    }
-
-    @Test
-    void testSalvaArchivioNull() {
-        File fileArchivio = tempDir.resolve("archivio.dat").toFile();
-        PersistenzaSerializzata persistenza = new PersistenzaSerializzata(fileArchivio);
-
-        assertThrows(IllegalArgumentException.class, () -> persistenza.salva(null));
     }
 
     @Test
