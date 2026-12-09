@@ -10,6 +10,7 @@ import it.unisa.gruppo10.modello.Prenotazione;
 import it.unisa.gruppo10.modello.SerieRicorrente;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -57,7 +58,7 @@ public class AnteprimaSerie {
      * @return la serie ricevuta dal costruttore, mai null.
      */
     public SerieRicorrente getSerie() {
-        throw new UnsupportedOperationException("Da implementare");
+        return serie;
     }
 
     /**
@@ -66,7 +67,7 @@ public class AnteprimaSerie {
      *         nessuna occorrenza libera.
      */
     public List<Prenotazione> getLibere() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Collections.unmodifiableList(libere);
     }
 
     /**
@@ -74,7 +75,7 @@ public class AnteprimaSerie {
      * @return una lista non modificabile; vuota se non ci sono conflitti.
      */
     public List<Conflitto> getConflitti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Collections.unmodifiableList(conflitti);
     }
 
     /**
@@ -82,7 +83,7 @@ public class AnteprimaSerie {
      * @return true se getConflitti() non è vuota.
      */
     public boolean haConflitti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return !getConflitti().isEmpty();
     }
 
     /**
@@ -90,7 +91,7 @@ public class AnteprimaSerie {
      * @return true se non c'è nessuna occorrenza libera.
      */
     public boolean tutteInConflitto() {
-        throw new UnsupportedOperationException("Da implementare");
+        return getLibere().isEmpty();
     }
 
     /**
@@ -100,24 +101,32 @@ public class AnteprimaSerie {
      *         tutte in conflitto.
      */
     public int getNumeroOccorrenze() {
-        throw new UnsupportedOperationException("Da implementare");
+        return getLibere().size();
     }
 
     /**
      * @brief Restituisce la data della prima occorrenza che verrà inserita.
-     * @return la data più piccola tra le occorrenze libere.
+     * @return la data più piccola tra le occorrenze libere, se non ci sono
+     *         occorrenze libere restituisce null.
      * @pre `!tutteInConflitto()` c'è almeno un'occorrenza libera.
      */
     public LocalDate getPrimaData() {
-        throw new UnsupportedOperationException("Da implementare");
+        if (tutteInConflitto()) {
+            return null;
+        }
+        return getLibere().get(0).getFascia().getInizio().toLocalDate();
     }
 
     /**
      * @brief Restituisce la data dell'ultima occorrenza che verrà inserita.
-     * @return la data più grande tra le occorrenze libere.
+     * @return la data più grande tra le occorrenze libere, se non ci sono
+     *         occorrenze libere restituisce null.
      * @pre `!tutteInConflitto()` c'è almeno un'occorrenza libera.
      */
     public LocalDate getUltimaData() {
-        throw new UnsupportedOperationException("Da implementare");
+        if (tutteInConflitto()) {
+            return null;
+        }
+        return getLibere().get(getLibere().size() - 1).getFascia().getInizio().toLocalDate();
     }
 }
