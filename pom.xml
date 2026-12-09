@@ -1,4 +1,3 @@
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -26,6 +25,15 @@
   </dependencies>
 
   <build>
+
+    <!-- Risorse grafiche FXML -->
+    <resources>
+      <resource>
+        <directory>src/main/grafica</directory>
+        <targetPath>it/unisa/gruppo10/gui</targetPath>
+      </resource>
+    </resources>
+
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
