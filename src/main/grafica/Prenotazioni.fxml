@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="680.0" prefWidth="1160.0" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.502" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.PrenotazioniController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <Label text="Gestione prenotazioni" />
+    <Label text="Consulta, inserisci e gestisci le prenotazioni delle aule." wrapText="true" />
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="Elenco prenotazioni">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding>
+                            <Insets bottom="4.0" left="4.0" right="4.0" top="12.0" />
+                        </padding>
+                        <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+                            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                <Label text="Aula" />
+                                <ComboBox fx:id="comboFiltroAula" maxWidth="Infinity" promptText="Tutte le aule" />
+                            </VBox>
+                            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                <Label text="Docente" />
+                                <ComboBox fx:id="comboFiltroDocente" editable="false" maxWidth="Infinity" promptText="Tutti i docenti" />
+                            </VBox>
+                            <VBox spacing="4.0">
+                                <Label text="Dal" />
+                                <DatePicker fx:id="dataFiltroInizio" editable="false" prefWidth="145.0" promptText="gg/mm/aaaa" />
+                            </VBox>
+                            <VBox spacing="4.0">
+                                <Label text="Al" />
+                                <DatePicker fx:id="dataFiltroFine" editable="false" prefWidth="145.0" promptText="gg/mm/aaaa" />
+                            </VBox>
+                            <Button fx:id="btnFiltra" onAction="#filtra" text="Filtra" />
+                            <Button fx:id="btnAzzeraFiltri" text="Azzera" />
+                        </HBox>
+                        <Label text="Senza date: oggi; con aula o docente: da oggi in poi." wrapText="true" />
+                        <Label fx:id="labelErroreFiltri" text="" wrapText="true" />
+                        <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colData" prefWidth="105.0" text="Data" />
+                                <TableColumn fx:id="colOraInizio" prefWidth="75.0" text="Inizio" />
+                                <TableColumn fx:id="colOraFine" prefWidth="75.0" text="Fine" />
+                                <TableColumn fx:id="colAula" prefWidth="105.0" text="Aula" />
+                                <TableColumn fx:id="colDocente" prefWidth="175.0" text="Docente" />
+                                <TableColumn fx:id="colTipo" prefWidth="115.0" text="Tipo attività" />
+                                <TableColumn fx:id="colDenominazione" prefWidth="245.0" text="Denominazione" />
+                                <TableColumn fx:id="colSerie" prefWidth="75.0" text="Serie" />
+                            </columns>
+                            <placeholder>
+                                <Label text="Nessuna prenotazione da visualizzare" />
+                            </placeholder>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Button fx:id="btnNuova" onAction="#nuova" text="Nuova prenotazione" />
+                            <Button fx:id="btnModifica" disable="true" onAction="#modifica" text="Modifica" />
+                            <Button fx:id="btnCancella" disable="true" onAction="#cancella" text="Cancella" />
+                            <Button fx:id="btnCancellaSerie" disable="true" onAction="#cancellaSerie" text="Cancella occorrenze future" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="labelNumeroPrenotazioni" text="0 prenotazioni" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Cerca aule disponibili">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding>
+                            <Insets bottom="4.0" left="4.0" right="4.0" top="12.0" />
+                        </padding>
+                        <Label text="Indica la data, la fascia oraria e, se necessario, la capienza minima." wrapText="true" />
+                        <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+                            <VBox spacing="4.0">
+                                <Label text="Data" />
+                                <DatePicker fx:id="dataRicerca" editable="false" prefWidth="150.0" promptText="gg/mm/aaaa" />
+                            </VBox>
+                            <VBox spacing="4.0">
+                                <Label text="Ora inizio" />
+                                <ComboBox fx:id="comboRicercaInizio" editable="false" prefWidth="125.0" promptText="HH:mm" />
+                            </VBox>
+                            <VBox spacing="4.0">
+                                <Label text="Ora fine" />
+                                <ComboBox fx:id="comboRicercaFine" editable="false" prefWidth="125.0" promptText="HH:mm" />
+                            </VBox>
+                            <VBox spacing="4.0">
+                                <Label text="Capienza minima (facoltativa)" />
+                                <TextField fx:id="campoCapienzaMinima" prefWidth="190.0" promptText="Es. 50" />
+                            </VBox>
+                            <Button fx:id="btnCercaAuleLibere" onAction="#cercaAuleLibere" text="Cerca aule libere" />
+                        </HBox>
+                        <Label fx:id="labelErroreRicerca" text="" wrapText="true" />
+                        <TableView fx:id="tabellaAuleLibere" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCodiceAulaLibera" prefWidth="120.0" text="Codice" />
+                                <TableColumn fx:id="colNomeAulaLibera" prefWidth="260.0" text="Nome" />
+                                <TableColumn fx:id="colEdificioAulaLibera" prefWidth="220.0" text="Edificio" />
+                                <TableColumn fx:id="colPianoAulaLibera" prefWidth="100.0" text="Piano" />
+                                <TableColumn fx:id="colCapienzaAulaLibera" prefWidth="140.0" text="Capienza" />
+                            </columns>
+                            <placeholder>
+                                <Label text="Esegui una ricerca per visualizzare le aule disponibili" />
+                            </placeholder>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                        <Label fx:id="labelEsitoRicerca" text="" wrapText="true" />
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>
