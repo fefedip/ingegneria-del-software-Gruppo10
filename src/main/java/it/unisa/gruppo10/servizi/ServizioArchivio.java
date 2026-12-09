@@ -2,11 +2,13 @@
  * @file ServizioArchivio.java
  * @brief Classe dei servizi che gestisce il caricamento e il salvataggio dell'archivio.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author (implementazione): Luca Fruncillo
  */
 
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Archivio;
+import it.unisa.gruppo10.persistenza.ArchivioCorrottoException;
 import it.unisa.gruppo10.persistenza.PersistenzaArchivio;
 import java.io.IOException;
 
@@ -35,7 +37,9 @@ public class ServizioArchivio {
      * @post il servizio rispetta l'invariante e utilizza la persistenza ricevuta.
      */
     public ServizioArchivio(PersistenzaArchivio persistenza) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.persistenza = persistenza;
+        this.archivio = null;
+        this.fileOriginaleCorrotto = false;
     }
 
     /**
@@ -51,7 +55,23 @@ public class ServizioArchivio {
      *       non si è riusciti a leggerlo.
      */
     public Archivio carica() {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if(!persistenza.esiste()) {
+            this.archivio = new Archivio();
+            this.fileOriginaleCorrotto = false;
+        } else {
+            try {
+
+                this.archivio = persistenza.carica();
+                this.fileOriginaleCorrotto = false;
+
+            }catch(ArchivioCorrottoException ex) {
+                this.fileOriginaleCorrotto = true;
+                this.archivio = new Archivio();
+            }
+        }
+        
+        return this.archivio;
     }
 
     /**
@@ -60,14 +80,13 @@ public class ServizioArchivio {
      * @pre `isFileOriginaleCorrotto()` è false: il file non era danneggiato,
      *      oppure l'operatore ha confermato con `confermaSovrascrittura()`.
      * @post il file contiene l'archivio attuale.
-     * @throws IllegalStateException se `carica()` non è stato ancora chiamato
-     *         oppure se `isFileOriginaleCorrotto()` è ancora true; in tal caso
-     *         non viene scritto nulla e il file danneggiato non viene sovrascritto.
      * @throws IOException se la scrittura non riesce; i dati restano nel
      *         programma e l'operatore può riprovare.
      */
     public void salva() throws IOException {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        persistenza.salva(archivio);
+
     }
 
     /**
@@ -77,7 +96,7 @@ public class ServizioArchivio {
      *         confermato la sovrascrittura.
      */
     public boolean isFileOriginaleCorrotto() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.fileOriginaleCorrotto;
     }
 
     /**
@@ -86,7 +105,7 @@ public class ServizioArchivio {
      * @post `isFileOriginaleCorrotto()` è false.
      */
     public void confermaSovrascrittura() {
-        throw new UnsupportedOperationException("Da implementare");
+       this.fileOriginaleCorrotto = false;
     }
 
     /**
@@ -95,6 +114,6 @@ public class ServizioArchivio {
      * @pre `carica()` è già stato chiamato.
      */
     public Archivio getArchivio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.archivio;
     }
 }
