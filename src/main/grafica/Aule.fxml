@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/8.0.60" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.AuleController" prefWidth="1160.0" prefHeight="680.0" spacing="10.0">
+    <padding>
+        <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+    </padding>
+    <Label text="Gestione aule"/>
+    <Label text="Consulta, cerca e aggiorna le aule registrate." wrapText="true"/>
+    <HBox spacing="10.0" alignment="BOTTOM_LEFT">
+        <VBox spacing="4.0">
+            <Label text="Criterio"/>
+            <ComboBox fx:id="comboCriterio" promptText="Tutte" maxWidth="Infinity" editable="false" prefWidth="190.0" value="Tutte">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Tutte"/>
+                        <String fx:value="Nome"/>
+                        <String fx:value="Codice"/>
+                        <String fx:value="Capienza minima"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </VBox>
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Valore"/>
+            <TextField fx:id="campoRicerca" promptText="Nome, codice o capienza"/>
+        </VBox>
+        <Button fx:id="btnCerca" text="Cerca" onAction="#cerca"/>
+    </HBox>
+    <Label fx:id="labelErroreRicerca" text="" wrapText="true" maxWidth="Infinity"/>
+    <TableView fx:id="tabellaAule" VBox.vgrow="ALWAYS" minHeight="120.0">
+        <columns>
+            <TableColumn fx:id="colCodice" text="Codice" prefWidth="140.0"/>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="280.0"/>
+            <TableColumn fx:id="colEdificio" text="Edificio" prefWidth="260.0"/>
+            <TableColumn fx:id="colPiano" text="Piano" prefWidth="100.0"/>
+            <TableColumn fx:id="colCapienza" text="Capienza" prefWidth="150.0"/>
+        </columns>
+        <placeholder>
+            <Label text="Nessuna aula presente"/>
+        </placeholder>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Button fx:id="btnNuova" text="Nuova aula" onAction="#nuova"/>
+        <Button fx:id="btnModifica" text="Modifica" onAction="#modifica" disable="true"/>
+        <Button fx:id="btnElimina" text="Elimina" onAction="#elimina" disable="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelNumeroAule" text="0 aule"/>
+    </HBox>
+</VBox>
