@@ -158,7 +158,7 @@ public class GestorePrenotazioniTest {
         FasciaOraria fPassata = new FasciaOraria(LocalDate.of(2026, 12, 10), LocalTime.of(8, 30), LocalTime.of(9, 30));
 
         Prenotazione p1 = gestore.inserisciSingola(aulaA1, docenteRossi, TipoAttivita.LEZIONE, "Corso 1", f1);
-        Prenotazione p2 = gestore.inserisciSingola(aulaB2, docenteBianchi, TipoAttivita.LEZIONE, "Corso 2", f2);
+        gestore.inserisciSingola(aulaB2, docenteBianchi, TipoAttivita.LEZIONE, "Corso 2", f2);
 
         gestore.modifica(p1, aulaA1, docenteRossi, TipoAttivita.SEMINARIO, "Seminario", f2);
         assertEquals("Seminario", p1.getDenominazione());
