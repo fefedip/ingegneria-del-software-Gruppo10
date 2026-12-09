@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/8.0.60" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.CalendarioController" prefWidth="1160.0" prefHeight="680.0" spacing="10.0">
+    <padding>
+        <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+    </padding>
+    <Label text="Calendario settimanale"/>
+    <Label text="Consulta le prenotazioni di un’aula o di un docente, dal lunedì al venerdì." wrapText="true"/>
+    <fx:define>
+        <ToggleGroup fx:id="gruppoVista"/>
+    </fx:define>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <RadioButton fx:id="radioAula" text="Per aula" selected="true" toggleGroup="$gruppoVista"/>
+        <ComboBox fx:id="comboAula" promptText="Seleziona aula" maxWidth="Infinity" editable="false" prefWidth="220.0"/>
+        <RadioButton fx:id="radioDocente" text="Per docente" toggleGroup="$gruppoVista"/>
+        <ComboBox fx:id="comboDocente" promptText="Seleziona docente" maxWidth="Infinity" editable="false" prefWidth="260.0" disable="true"/>
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Button fx:id="btnPrecedente" text="‹ Settimana precedente" onAction="#settimanaPrecedente"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelSettimana" text="Settimana corrente"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnSuccessiva" text="Settimana successiva ›" onAction="#settimanaSuccessiva"/>
+    </HBox>
+    <ScrollPane fx:id="scrollCalendario" fitToWidth="true" VBox.vgrow="ALWAYS" pannable="true">
+        <content>
+            <GridPane fx:id="grigliaCalendario" gridLinesVisible="true" minWidth="690.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="72.0" prefWidth="72.0" maxWidth="72.0"/>
+                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="36.0" prefHeight="36.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                    <RowConstraints minHeight="48.0" prefHeight="48.0"/>
+                </rowConstraints>
+                <children>
+                    <Label text="Orario" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label fx:id="labelLunedi" text="Lunedì" GridPane.columnIndex="1" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label fx:id="labelMartedi" text="Martedì" GridPane.columnIndex="2" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label fx:id="labelMercoledi" text="Mercoledì" GridPane.columnIndex="3" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label fx:id="labelGiovedi" text="Giovedì" GridPane.columnIndex="4" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label fx:id="labelVenerdi" text="Venerdì" GridPane.columnIndex="5" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Label text="08:30–09:30" GridPane.rowIndex="1" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+                    <Label text="09:30–10:30" GridPane.rowIndex="2" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="2"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="2"/>
+                    <Label text="10:30–11:30" GridPane.rowIndex="3" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="3"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="3"/>
+                    <Label text="11:30–12:30" GridPane.rowIndex="4" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="4"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="4"/>
+                    <Label text="12:30–13:30" GridPane.rowIndex="5" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="5"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="5"/>
+                    <Label text="13:30–14:30" GridPane.rowIndex="6" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="6"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="6"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="6"/>
+                    <Label text="14:30–15:30" GridPane.rowIndex="7" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="7"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="7"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="7"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="7"/>
+                    <Label text="15:30–16:30" GridPane.rowIndex="8" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="8"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="8"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="8"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="8"/>
+                    <Label text="16:30–17:30" GridPane.rowIndex="9" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="9"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="9"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="9"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="9"/>
+                    <Label text="17:30–18:30" GridPane.rowIndex="10" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+                    <Region GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+                    <Region GridPane.columnIndex="2" GridPane.rowIndex="10"/>
+                    <Region GridPane.columnIndex="3" GridPane.rowIndex="10"/>
+                    <Region GridPane.columnIndex="4" GridPane.rowIndex="10"/>
+                    <Region GridPane.columnIndex="5" GridPane.rowIndex="10"/>
+                </children>
+            </GridPane>
+        </content>
+    </ScrollPane>
+    <FlowPane hgap="8.0" vgap="6.0">
+        <Label text="Lezione"/>
+        <Label text="Esame"/>
+        <Label text="Seminario"/>
+        <Label text="Laurea"/>
+        <Label text="Riunione"/>
+        <Label text="Altro"/>
+    </FlowPane>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label fx:id="labelSelezione" text="Seleziona una prenotazione per vedere i dettagli." wrapText="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnDettagli" text="Dettagli" onAction="#mostraDettagli" disable="true"/>
+        <Button fx:id="btnCancella" text="Cancella" onAction="#cancella" disable="true"/>
+        <Button fx:id="btnCancellaSerie" text="Cancella occorrenze future" onAction="#cancellaSerie" disable="true"/>
+    </HBox>
+</VBox>

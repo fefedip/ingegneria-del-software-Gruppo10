@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/8.0.60" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.FinestraPrincipaleController" prefWidth="1200.0" prefHeight="800.0">
+    <top>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+            </padding>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Label text="Gestione prenotazioni aule"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnSalva" text="Salva" onAction="#salva"/>
+            </HBox>
+            <Label text="Gruppo 10 · Segreteria"/>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="schede" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tabAule" text="Aule">
+                    <content>
+                        <fx:include fx:id="aule" source="Aule.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabDocenti" text="Docenti">
+                    <content>
+                        <fx:include fx:id="docenti" source="Docenti.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabPrenotazioni" text="Prenotazioni">
+                    <content>
+                        <fx:include fx:id="prenotazioni" source="Prenotazioni.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabCalendario" text="Calendario">
+                    <content>
+                        <fx:include fx:id="calendario" source="Calendario.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabStatistiche" text="Statistiche">
+                    <content>
+                        <fx:include fx:id="statistiche" source="Statistiche.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <Label fx:id="labelStatoArchivio" text=""/>
+        </HBox>
+    </bottom>
+</BorderPane>
