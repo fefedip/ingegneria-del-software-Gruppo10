@@ -2,12 +2,14 @@
  * @file Archivio.java
  * @brief Classe del modello che contiene tutte le aule, i docenti e le prenotazioni.
  * @author commenti Doxygen: Luca Fruncillo
- * @author implementazione: da definire
+ * @author implementazione: Luca Fruncillo
  */
 
 package it.unisa.gruppo10.modello;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -36,11 +38,11 @@ public class Archivio implements Serializable {
     // Nell'implementazione le liste sono ArrayList, che è Serializable.
 
     /** Composizione: le aule esistono solo dentro l'archivio. */
-    private List<Aula> aule;
+    private final List<Aula> aule;
     /** Composizione: i docenti esistono solo dentro l'archivio. */
-    private List<Docente> docenti;
+    private final List<Docente> docenti;
     /** Composizione: le prenotazioni esistono solo dentro l'archivio. */
-    private List<Prenotazione> prenotazioni;
+    private final List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto.
@@ -48,7 +50,11 @@ public class Archivio implements Serializable {
      * @post getAule(), getDocenti() e getPrenotazioni() sono vuote.
      */
     public Archivio() {
-        throw new UnsupportedOperationException("Da implementare");
+
+        this.aule = new ArrayList<>();
+        this.docenti = new ArrayList<>();
+        this.prenotazioni = new ArrayList<>();
+
     }
 
     /**
@@ -64,7 +70,19 @@ public class Archivio implements Serializable {
      * stesso codice l'archivio non cambia.
      */
     public void aggiungiAula(Aula aula) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula non può essere null");
+        }
+
+        if(cercaAula(aula.getCodice()) == null) {
+
+            aule.add(aula);
+
+        } else {
+            throw new DatiNonValidiException("codice", "Esiste già un'aula con codice: " + aula.getCodice());
+        }
+
     }
 
     /**
@@ -78,7 +96,12 @@ public class Archivio implements Serializable {
      * Le serie rimaste senza occorrenze non sono più raggiungibili.
      */
     public void rimuoviAula(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula non può essere null");
+        }
+
+        rimuoviPrenotazioniDi(aula);
+        aule.remove(aula);
     }
 
     /**
@@ -89,7 +112,19 @@ public class Archivio implements Serializable {
      * @return l'aula con quel codice, oppure null se non c'è.
      */
     public Aula cercaAula(String codice) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if(codice == null) {
+            return null;
+        }
+
+        for (Aula a : aule) {
+            if (a.getCodice().equalsIgnoreCase(codice)) {
+                return a;
+            }
+        }
+
+        return null;
+        
     }
 
     /**
@@ -99,7 +134,7 @@ public class Archivio implements Serializable {
      * suoi metodi, così l'invariante non si può aggirare.
      */
     public List<Aula> getAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Collections.unmodifiableList(aule);
     }
 
     /**
@@ -115,7 +150,17 @@ public class Archivio implements Serializable {
      * la stessa e-mail l'archivio non cambia.
      */
     public void aggiungiDocente(Docente docente) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if(docente == null) {
+            throw new IllegalArgumentException("Il docente non può essere null");
+        }
+
+        if(cercaDocente(docente.getEmail()) == null) {
+            docenti.add(docente);
+        } else {
+            throw new DatiNonValidiException("email", "Esiste già un docente con email: " + docente.getEmail());
+        }
+
     }
 
     /**
@@ -128,7 +173,14 @@ public class Archivio implements Serializable {
      * @post il docente non è più nell'archivio e nessuna prenotazione lo usa.
      */
     public void rimuoviDocente(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if(docente == null) {
+            throw new IllegalArgumentException("Il docente non può essere null");
+        }
+
+        rimuoviPrenotazioniDi(docente);
+        docenti.remove(docente);
+
     }
 
     /**
@@ -139,7 +191,17 @@ public class Archivio implements Serializable {
      * @return il docente con quell'e-mail, oppure null se non c'è.
      */
     public Docente cercaDocente(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        if(email == null) {
+            return null;
+        }
+
+        for (Docente d : docenti) {
+            if (d.getEmail().equalsIgnoreCase(email)) {
+                return d;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -148,7 +210,7 @@ public class Archivio implements Serializable {
      * @return una lista non modificabile.
      */
     public List<Docente> getDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Collections.unmodifiableList(docenti);
     }
 
     /**
@@ -164,7 +226,22 @@ public class Archivio implements Serializable {
      * @post p è nell'archivio.
      */
     public void aggiungiPrenotazione(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+
+        if (p == null) {
+            throw new IllegalArgumentException("La prenotazione non può essere null");
+        }
+        if (prenotazioni.contains(p)) {
+            throw new IllegalArgumentException("La prenotazione è già presente nell'archivio");
+        }
+        if (!aule.contains(p.getAula())) {
+            throw new IllegalArgumentException("L'aula della prenotazione non è presente nell'archivio");
+        }
+        if (!docenti.contains(p.getDocente())) {
+            throw new IllegalArgumentException("Il docente della prenotazione non è presente nell'archivio");
+        }
+
+        prenotazioni.add(p);
+    
     }
 
     /**
@@ -178,7 +255,13 @@ public class Archivio implements Serializable {
      * le altre occorrenze della sua serie restano invariate.
      */
     public void rimuoviPrenotazione(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if (p == null) {
+            throw new IllegalArgumentException("La prenotazione non può essere null");
+        }
+
+        prenotazioni.remove(p);
+        
     }
 
     /**
@@ -187,7 +270,7 @@ public class Archivio implements Serializable {
      * @return una lista non modificabile.
      */
     public List<Prenotazione> getPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        return Collections.unmodifiableList(prenotazioni);
     }
 
     /**
@@ -200,7 +283,13 @@ public class Archivio implements Serializable {
      * @post nessuna prenotazione dell'archivio riguarda questa aula.
      */
     private void rimuoviPrenotazioniDi(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula non può essere null");
+        }
+
+        prenotazioni.removeIf(p -> p.getAula().equals(aula));
+        
     }
 
     /**
@@ -213,6 +302,12 @@ public class Archivio implements Serializable {
      * @post nessuna prenotazione dell'archivio riguarda questo docente.
      */
     private void rimuoviPrenotazioniDi(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if (docente == null) {
+            throw new IllegalArgumentException("Il docente non può essere null");
+        }
+
+        prenotazioni.removeIf(p -> p.getDocente().equals(docente));
+        
     }
 }

@@ -18,6 +18,9 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /**
 * @brief Gestisce le operazioni sulle prenotazioni: ricerca delle aule libere,
@@ -56,7 +59,11 @@ public class GestorePrenotazioni {
      * @post il gestore rispetta gli invarianti e lavora sui componenti ricevuti.
      */
     public GestorePrenotazioni(Archivio archivio, ControlloDisponibilita controllo, Clock orologio) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (archivio == null || controllo == null || orologio == null)
+            throw new IllegalArgumentException("Parametri null");
+        this.archivio = archivio;
+        this.controllo = controllo;
+        this.orologio = orologio;
     }
 
     /**
@@ -70,9 +77,38 @@ public class GestorePrenotazioni {
      * @post l'archivio non cambia.
      * @throws DatiNonValidiException se capienzaMinima è negativa.
      */
-    public List<Aula> cercaAuleLibere(FasciaOraria fascia, int capienzaMinima)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        public List<Aula> cercaAuleLibere(FasciaOraria fascia, int capienzaMinima) throws DatiNonValidiException {
+        if(fascia == null)
+            throw new IllegalArgumentException("La fascia oraria non può essere null."); 
+        if (capienzaMinima < 0) 
+            throw new DatiNonValidiException("capienzaMinima", "La capienza minima non può essere negativa.");
+    
+        List<Aula> aule = new ArrayList<>();
+        for (Aula aula : archivio.getAule()){
+            if(aula.getCapienza() >= capienzaMinima){
+                boolean occupato = false;
+                for (Prenotazione p : archivio.getPrenotazioni()) {
+                    if (p.getAula().equals(aula) && p.getFascia().sovrapponeA(fascia)) {
+                        occupato = true;
+                        break;
+                    }
+                }
+                if(!occupato)
+                    aule.add(aula);
+            }
+        }    
+        
+        Collections.sort(aule, new Comparator<Aula>() {
+        @Override
+            public int compare(Aula a1, Aula a2) {
+                int cmpCapienza = Integer.compare(a1.getCapienza(), a2.getCapienza());
+                if (cmpCapienza != 0) 
+                    return cmpCapienza;
+                return a1.getCodice().compareToIgnoreCase(a2.getCodice());
+            }
+        });
+
+        return aule;
     }
 
     /**
@@ -94,10 +130,19 @@ public class GestorePrenotazioni {
      *         una fascia che si sovrappone; contiene i conflitti trovati.
      *         L'archivio non cambia.
      */
-    public Prenotazione inserisciSingola(Aula aula, Docente docente, TipoAttivita tipo,
-            String denominazione, FasciaOraria fascia)
-            throws DatiNonValidiException, ConflittoException {
-        throw new UnsupportedOperationException("Da implementare");
+    public Prenotazione inserisciSingola(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, FasciaOraria fascia) throws DatiNonValidiException, ConflittoException {
+        if(fascia == null)
+            throw new IllegalArgumentException("La fascia oraria non può essere nulla.");
+        verificaFutura(fascia);
+
+        Prenotazione p = new Prenotazione(aula, docente, tipo, denominazione, fascia, null);
+
+        List<Conflitto> conflitti = controllo.trovaConflitti(p , null);
+        if(!conflitti.isEmpty())
+            throw new ConflittoException(conflitti);
+
+        archivio.aggiungiPrenotazione(p);
+        return p;
     }
 
     /**
@@ -119,10 +164,29 @@ public class GestorePrenotazioni {
      *         un'occorrenza cade nel passato oppure se uno dei dati inseriti
      *         non è valido (ad esempio vuoto o null).
      */
-    public AnteprimaSerie preparaSerie(Aula aula, Docente docente, TipoAttivita tipo,
-            String denominazione, LocalTime oraInizio, LocalTime oraFine, SerieRicorrente serie)
+    public AnteprimaSerie preparaSerie(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalTime oraInizio, LocalTime oraFine, SerieRicorrente serie)
             throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (serie == null)
+            throw new IllegalArgumentException("La serie ricorrente non può essere null.");
+
+        List<Prenotazione> libere = new ArrayList<>();
+        List<Conflitto> conflitti = new ArrayList<>();
+
+        for (LocalDate data : serie.generaDate()) {
+            FasciaOraria fascia = new FasciaOraria(data, oraInizio, oraFine);
+            verificaFutura(fascia);
+
+            Prenotazione candidata = new Prenotazione(aula, docente, tipo, denominazione, fascia, serie);
+            List<Conflitto> conflittiOccorrenza = controllo.trovaConflitti(candidata, null);
+
+            if (conflittiOccorrenza.isEmpty()) {
+                libere.add(candidata);
+            } else {
+                conflitti.addAll(conflittiOccorrenza);
+            }
+        }
+
+        return new AnteprimaSerie(serie, libere, conflitti);
     }
 
     /**
@@ -135,7 +199,17 @@ public class GestorePrenotazioni {
      * @post tutte le occorrenze libere dell'anteprima sono nell'archivio.
      */
     public List<Prenotazione> confermaSerie(AnteprimaSerie anteprima) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (anteprima == null)
+            throw new IllegalArgumentException("L'anteprima non può essere null.");
+        if (anteprima.tutteInConflitto())
+            throw new IllegalArgumentException("Non ci sono occorrenze libere da confermare.");
+
+        List<Prenotazione> inserite = new ArrayList<>();
+        for (Prenotazione p : anteprima.getLibere()) {
+            archivio.aggiungiPrenotazione(p);
+            inserite.add(p);
+        }
+        return inserite;    
     }
 
     /**
@@ -158,7 +232,57 @@ public class GestorePrenotazioni {
      * @post l'archivio non cambia.
      */
     public List<Prenotazione> cerca(Aula aula, Docente docente, LocalDate da, LocalDate a) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (da != null && a != null && da.isAfter(a))
+            throw new IllegalArgumentException("La data di inizio non può essere successiva a quella di fine.");
+        if (a != null && da == null)
+            throw new IllegalArgumentException("Se è specificata la data di fine, deve esserlo anche quella di inizio.");
+
+        LocalDate oggi = LocalDate.now(orologio);
+        LocalDate inizio;
+        LocalDate fine;
+
+        if (da == null && a == null) {
+            inizio = oggi;
+            if (aula == null && docente == null) {
+                fine = oggi;
+            } else {
+                fine = null;
+            }
+        } else if (a == null) {
+            inizio = da;
+            fine = da;
+        } else {
+            inizio = da;
+            fine = a;
+        }
+
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (aula != null && !p.getAula().equals(aula))
+                continue;
+            if (docente != null && !p.getDocente().equals(docente))
+                continue;
+
+            LocalDate dataP = p.getFascia().getData();
+            if (dataP.isBefore(inizio))
+                continue;
+            if (fine != null && dataP.isAfter(fine))
+            continue;
+
+            risultato.add(p);
+        }
+
+        Collections.sort(risultato, new Comparator<Prenotazione>() {
+            @Override
+            public int compare(Prenotazione p1, Prenotazione p2) {
+                int cmpData = p1.getFascia().getData().compareTo(p2.getFascia().getData());
+                if (cmpData != 0)
+                    return cmpData;
+                return p1.getFascia().getOraInizio().compareTo(p2.getFascia().getOraInizio());
+            }
+        });
+
+        return risultato;
     }
 
     /**
@@ -169,7 +293,12 @@ public class GestorePrenotazioni {
      *       restano invariate.
      */
     public void cancella(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (p == null)
+            throw new IllegalArgumentException("La prenotazione non può essere null.");
+        if (!archivio.getPrenotazioni().contains(p))
+            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
+
+        archivio.rimuoviPrenotazione(p);
     }
 
     /**
@@ -181,7 +310,27 @@ public class GestorePrenotazioni {
      * @post l'archivio non cambia.
      */
     public int contaFutureDellaSerie(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (p == null)
+            throw new IllegalArgumentException("La prenotazione non può essere null.");
+        if (!archivio.getPrenotazioni().contains(p))
+            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
+        if (!p.isOccorrenzaDiSerie())
+            throw new IllegalArgumentException("La prenotazione non appartiene a una serie.");
+
+        int count = 0;
+        LocalDate oggi = LocalDate.now(orologio);
+        LocalTime oraAttuale = LocalTime.now(orologio);
+
+        for (Prenotazione occorrenza : archivio.getPrenotazioni()) {
+            if (occorrenza.isOccorrenzaDiSerie() && occorrenza.getSerie().equals(p.getSerie())) {
+                FasciaOraria fascia = occorrenza.getFascia();
+                if (fascia.getData().isAfter(oggi) || (fascia.getData().isEqual(oggi) && fascia.getOraInizio().isAfter(oraAttuale))) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 
     /**
@@ -193,7 +342,31 @@ public class GestorePrenotazioni {
      *       più nell'archivio; quelle già iniziate o concluse restano invariate.
      */
     public int cancellaFutureDellaSerie(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (p == null)
+            throw new IllegalArgumentException("La prenotazione non può essere null.");
+        if (!archivio.getPrenotazioni().contains(p))
+            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
+        if (!p.isOccorrenzaDiSerie())
+            throw new IllegalArgumentException("La prenotazione non appartiene a una serie.");
+
+        LocalDate oggi = LocalDate.now(orologio);
+        LocalTime oraAttuale = LocalTime.now(orologio);
+        List<Prenotazione> daRimuovere = new ArrayList<>();
+
+        for (Prenotazione occorrenza : archivio.getPrenotazioni()) {
+            if (occorrenza.isOccorrenzaDiSerie() && occorrenza.getSerie().equals(p.getSerie())) {
+                FasciaOraria fascia = occorrenza.getFascia();
+                if (fascia.getData().isAfter(oggi) || (fascia.getData().isEqual(oggi) && fascia.getOraInizio().isAfter(oraAttuale))) {
+                    daRimuovere.add(occorrenza);
+                }
+            }
+        }
+
+        for (Prenotazione occorrenza : daRimuovere) {
+            archivio.rimuoviPrenotazione(occorrenza);
+        }
+
+        return daRimuovere.size();
     }
 
     /**
@@ -215,10 +388,30 @@ public class GestorePrenotazioni {
      *         prenotazioni; p non viene considerata in conflitto con sé stessa.
      *         L'archivio e p non cambiano.
      */
-    public void modifica(Prenotazione p, Aula aula, Docente docente, TipoAttivita tipo,
-            String denominazione, FasciaOraria fascia)
+    public void modifica(Prenotazione p, Aula aula, Docente docente, TipoAttivita tipo, String denominazione, FasciaOraria fascia)
             throws DatiNonValidiException, ConflittoException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (p == null)
+            throw new IllegalArgumentException("La prenotazione non può essere null.");
+        if (!archivio.getPrenotazioni().contains(p))
+            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
+        if (fascia == null)
+            throw new IllegalArgumentException("La fascia oraria non può essere null.");
+        if (aula != null && !archivio.getAule().contains(aula))
+            throw new IllegalArgumentException("L'aula non è presente nell'archivio.");
+        if (docente != null && !archivio.getDocenti().contains(docente))
+            throw new IllegalArgumentException("Il docente non è presente nell'archivio.");
+
+        verificaFutura(p.getFascia());
+        verificaFutura(fascia);
+
+        Prenotazione candidata = new Prenotazione(aula, docente, tipo, denominazione, fascia, p.getSerie());
+
+        List<Conflitto> conflitti = controllo.trovaConflitti(candidata, p);
+        if (!conflitti.isEmpty()) {
+            throw new ConflittoException(conflitti);
+        }
+
+        p.modifica(aula, docente, tipo, denominazione, fascia);
     }
 
     /**
@@ -228,6 +421,11 @@ public class GestorePrenotazioni {
      *         successive all'ora attuale.
      */
     private void verificaFutura(FasciaOraria fascia) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate oggi = LocalDate.now(orologio);
+        LocalTime oraAttuale = LocalTime.now(orologio);
+
+        if (fascia.getData().isBefore(oggi) || (fascia.getData().isEqual(oggi) && !fascia.getOraInizio().isAfter(oraAttuale))) {
+                throw new DatiNonValidiException("fascia", "La fascia oraria deve iniziare dopo l'ora attuale.");
+        }
     }
 }
