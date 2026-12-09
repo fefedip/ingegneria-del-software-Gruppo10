@@ -1,6 +1,6 @@
 /**
- * @file ConflittoTest.java
- * @brief Test JUnit della classe Conflitto.
+ * @file OccupazioneAulaTest.java
+ * @brief Test JUnit della classe OccupazioneAula.
  * @author Francesco Gargiulo
  */
 
@@ -21,14 +21,5 @@ public class OccupazioneAulaTest {
         assertEquals(aula, occ.getAula());
         assertEquals(10, occ.getOrePrenotate());
         assertEquals((10 * 100.0) / StatisticheOccupazione.ORE_SETTIMANALI, occ.getPercentuale());
-    }
-
-    @Test
-    public void testErrori() throws DatiNonValidiException {
-        Aula aula = new Aula("F3", "Aula F3", "F", 1, 100);
-
-        assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(null, 5));
-        assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(aula, -1));
-        assertThrows(IllegalArgumentException.class, () -> new OccupazioneAula(aula, StatisticheOccupazione.ORE_SETTIMANALI + 1));
     }
 }

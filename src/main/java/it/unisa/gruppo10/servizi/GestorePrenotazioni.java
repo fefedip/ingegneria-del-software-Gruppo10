@@ -59,8 +59,6 @@ public class GestorePrenotazioni {
      * @post il gestore rispetta gli invarianti e lavora sui componenti ricevuti.
      */
     public GestorePrenotazioni(Archivio archivio, ControlloDisponibilita controllo, Clock orologio) {
-        if (archivio == null || controllo == null || orologio == null)
-            throw new IllegalArgumentException("Parametri null");
         this.archivio = archivio;
         this.controllo = controllo;
         this.orologio = orologio;
@@ -78,8 +76,6 @@ public class GestorePrenotazioni {
      * @throws DatiNonValidiException se capienzaMinima è negativa.
      */
         public List<Aula> cercaAuleLibere(FasciaOraria fascia, int capienzaMinima) throws DatiNonValidiException {
-        if(fascia == null)
-            throw new IllegalArgumentException("La fascia oraria non può essere null."); 
         if (capienzaMinima < 0) 
             throw new DatiNonValidiException("capienzaMinima", "La capienza minima non può essere negativa.");
     
@@ -131,8 +127,6 @@ public class GestorePrenotazioni {
      *         L'archivio non cambia.
      */
     public Prenotazione inserisciSingola(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, FasciaOraria fascia) throws DatiNonValidiException, ConflittoException {
-        if(fascia == null)
-            throw new IllegalArgumentException("La fascia oraria non può essere nulla.");
         verificaFutura(fascia);
 
         Prenotazione p = new Prenotazione(aula, docente, tipo, denominazione, fascia, null);
@@ -166,9 +160,6 @@ public class GestorePrenotazioni {
      */
     public AnteprimaSerie preparaSerie(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalTime oraInizio, LocalTime oraFine, SerieRicorrente serie)
             throws DatiNonValidiException {
-        if (serie == null)
-            throw new IllegalArgumentException("La serie ricorrente non può essere null.");
-
         List<Prenotazione> libere = new ArrayList<>();
         List<Conflitto> conflitti = new ArrayList<>();
 
@@ -199,11 +190,6 @@ public class GestorePrenotazioni {
      * @post tutte le occorrenze libere dell'anteprima sono nell'archivio.
      */
     public List<Prenotazione> confermaSerie(AnteprimaSerie anteprima) {
-        if (anteprima == null)
-            throw new IllegalArgumentException("L'anteprima non può essere null.");
-        if (anteprima.tutteInConflitto())
-            throw new IllegalArgumentException("Non ci sono occorrenze libere da confermare.");
-
         List<Prenotazione> inserite = new ArrayList<>();
         for (Prenotazione p : anteprima.getLibere()) {
             archivio.aggiungiPrenotazione(p);
@@ -232,11 +218,6 @@ public class GestorePrenotazioni {
      * @post l'archivio non cambia.
      */
     public List<Prenotazione> cerca(Aula aula, Docente docente, LocalDate da, LocalDate a) {
-        if (da != null && a != null && da.isAfter(a))
-            throw new IllegalArgumentException("La data di inizio non può essere successiva a quella di fine.");
-        if (a != null && da == null)
-            throw new IllegalArgumentException("Se è specificata la data di fine, deve esserlo anche quella di inizio.");
-
         LocalDate oggi = LocalDate.now(orologio);
         LocalDate inizio;
         LocalDate fine;
@@ -293,11 +274,6 @@ public class GestorePrenotazioni {
      *       restano invariate.
      */
     public void cancella(Prenotazione p) {
-        if (p == null)
-            throw new IllegalArgumentException("La prenotazione non può essere null.");
-        if (!archivio.getPrenotazioni().contains(p))
-            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
-
         archivio.rimuoviPrenotazione(p);
     }
 
@@ -310,13 +286,6 @@ public class GestorePrenotazioni {
      * @post l'archivio non cambia.
      */
     public int contaFutureDellaSerie(Prenotazione p) {
-        if (p == null)
-            throw new IllegalArgumentException("La prenotazione non può essere null.");
-        if (!archivio.getPrenotazioni().contains(p))
-            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
-        if (!p.isOccorrenzaDiSerie())
-            throw new IllegalArgumentException("La prenotazione non appartiene a una serie.");
-
         int count = 0;
         LocalDate oggi = LocalDate.now(orologio);
         LocalTime oraAttuale = LocalTime.now(orologio);
@@ -342,13 +311,6 @@ public class GestorePrenotazioni {
      *       più nell'archivio; quelle già iniziate o concluse restano invariate.
      */
     public int cancellaFutureDellaSerie(Prenotazione p) {
-        if (p == null)
-            throw new IllegalArgumentException("La prenotazione non può essere null.");
-        if (!archivio.getPrenotazioni().contains(p))
-            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
-        if (!p.isOccorrenzaDiSerie())
-            throw new IllegalArgumentException("La prenotazione non appartiene a una serie.");
-
         LocalDate oggi = LocalDate.now(orologio);
         LocalTime oraAttuale = LocalTime.now(orologio);
         List<Prenotazione> daRimuovere = new ArrayList<>();
@@ -390,17 +352,6 @@ public class GestorePrenotazioni {
      */
     public void modifica(Prenotazione p, Aula aula, Docente docente, TipoAttivita tipo, String denominazione, FasciaOraria fascia)
             throws DatiNonValidiException, ConflittoException {
-        if (p == null)
-            throw new IllegalArgumentException("La prenotazione non può essere null.");
-        if (!archivio.getPrenotazioni().contains(p))
-            throw new IllegalArgumentException("La prenotazione non è presente nell'archivio.");
-        if (fascia == null)
-            throw new IllegalArgumentException("La fascia oraria non può essere null.");
-        if (aula != null && !archivio.getAule().contains(aula))
-            throw new IllegalArgumentException("L'aula non è presente nell'archivio.");
-        if (docente != null && !archivio.getDocenti().contains(docente))
-            throw new IllegalArgumentException("Il docente non è presente nell'archivio.");
-
         verificaFutura(p.getFascia());
         verificaFutura(fascia);
 

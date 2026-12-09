@@ -61,19 +61,4 @@ public class ConflittoTest {
     public void testGetMotivo() {
         assertEquals(motivo, conflitto.getMotivo());
     }
-
-    @Test
-    public void testCostruttoreCandidataNull() {
-        assertThrows(IllegalArgumentException.class, () -> new Conflitto(null, esistente, motivo));
-    }
-
-    @Test
-    public void testCostruttoreEsistenteNull() {
-        assertThrows(IllegalArgumentException.class, () -> new Conflitto(candidata, null, motivo));
-    }
-
-    @Test
-    public void testCostruttoreMotivoNull() {
-        assertThrows(IllegalArgumentException.class, () -> new Conflitto(candidata, esistente, null));
-    }
 }

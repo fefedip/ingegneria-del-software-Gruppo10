@@ -77,8 +77,6 @@ public final class FasciaOraria implements Serializable {
      * @pre altra non è null.
      */
     public boolean sovrapponeA(FasciaOraria altra) {
-        if (altra == null)
-            throw new IllegalArgumentException("La fascia oraria da confrontare non può essere nulla.");
         return this.data.equals(altra.data) && this.oraInizio.isBefore(altra.oraFine) && altra.oraInizio.isBefore(this.oraFine);
     }
 

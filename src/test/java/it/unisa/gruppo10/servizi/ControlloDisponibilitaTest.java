@@ -41,25 +41,17 @@ public class ControlloDisponibilitaTest {
         bianchi = new Docente("l.bianchi@unisa.it", "Luigi", "Bianchi");
         giorno = LocalDate.of(2027, 1, 11);
 
-        // Prenotazione base dalle 09:30 alle 11:30 in F3 con Rossi
         FasciaOraria f1 = new FasciaOraria(giorno, LocalTime.of(9, 30), LocalTime.of(11, 30));
         Prenotazione esistente = new Prenotazione(aulaF3, rossi, TipoAttivita.LEZIONE, "BD", f1, null);
+        archivio.aggiungiAula(aulaF3);
+        archivio.aggiungiAula(aulaF4);
+        archivio.aggiungiDocente(rossi);
+        archivio.aggiungiDocente(bianchi);
         archivio.aggiungiPrenotazione(esistente);
     }
 
     @Test
-    public void testCostruttoreArchivioNull() {
-        assertThrows(IllegalArgumentException.class, () -> new ControlloDisponibilita(null));
-    }
-
-    @Test
-    public void testTrovaConflittiCandidataNull() {
-        assertThrows(IllegalArgumentException.class, () -> controllo.trovaConflitti(null, null));
-    }
-
-    @Test
     public void testNessunConflitto() throws DatiNonValidiException {
-        // Orario adiacente (11:30 - 13:30): non deve dare conflitto
         FasciaOraria f2 = new FasciaOraria(giorno, LocalTime.of(11, 30), LocalTime.of(13, 30));
         Prenotazione candidata = new Prenotazione(aulaF3, rossi, TipoAttivita.LEZIONE, "IS", f2, null);
 
@@ -68,7 +60,6 @@ public class ControlloDisponibilitaTest {
 
     @Test
     public void testConflittoAulaOccupata() throws DatiNonValidiException {
-        // Stessa aula (F3) e orario sovrapposto (10:30 - 12:30), ma docente diverso
         FasciaOraria f2 = new FasciaOraria(giorno, LocalTime.of(10, 30), LocalTime.of(12, 30));
         Prenotazione candidata = new Prenotazione(aulaF3, bianchi, TipoAttivita.LEZIONE, "IS", f2, null);
 
@@ -79,7 +70,6 @@ public class ControlloDisponibilitaTest {
 
     @Test
     public void testConflittoDocenteImpegnato() throws DatiNonValidiException {
-        // Stesso docente (Rossi) e orario sovrapposto (10:30 - 12:30), ma aula diversa
         FasciaOraria f2 = new FasciaOraria(giorno, LocalTime.of(10, 30), LocalTime.of(12, 30));
         Prenotazione candidata = new Prenotazione(aulaF4, rossi, TipoAttivita.LEZIONE, "IS", f2, null);
 

@@ -55,19 +55,16 @@ public class FasciaOrariaTest {
     public void testCostruttoreOrariNonValidi() {
         LocalDate lunedi = LocalDate.of(2027, 1, 11);
 
-        // Non "e mezza"
         assertThrows(DatiNonValidiException.class,
                 () -> new FasciaOraria(lunedi, LocalTime.of(9, 0), LocalTime.of(10, 30)));
         assertThrows(DatiNonValidiException.class,
                 () -> new FasciaOraria(lunedi, LocalTime.of(8, 30), LocalTime.of(10, 0)));
 
-        // Fuori dai limiti INIZIO_GIORNATA (08:30) / FINE_GIORNATA (18:30)
         assertThrows(DatiNonValidiException.class,
                 () -> new FasciaOraria(lunedi, LocalTime.of(7, 30), LocalTime.of(9, 30)));
         assertThrows(DatiNonValidiException.class,
                 () -> new FasciaOraria(lunedi, LocalTime.of(17, 30), LocalTime.of(19, 30)));
 
-        // oraFine non successiva a oraInizio
         assertThrows(DatiNonValidiException.class,
                 () -> new FasciaOraria(lunedi, LocalTime.of(10, 30), LocalTime.of(10, 30)));
         assertThrows(DatiNonValidiException.class,
@@ -89,6 +86,5 @@ public class FasciaOrariaTest {
         assertFalse(base.sovrapponeA(adiacente));
         assertFalse(adiacente.sovrapponeA(base));
         assertFalse(base.sovrapponeA(altroGiorno));
-        assertThrows(IllegalArgumentException.class, () -> base.sovrapponeA(null));
     }
 }

@@ -28,9 +28,7 @@ public class OccupazioneAula {
      *      `StatisticheOccupazione.ORE_SETTIMANALI` (inclusi).
      * @post `getAula() == aula && getOrePrenotate() == orePrenotate`
      */
-    public OccupazioneAula(Aula aula, int orePrenotate) {
-        if (aula == null || orePrenotate < 0 || orePrenotate > StatisticheOccupazione.ORE_SETTIMANALI)
-            throw new IllegalArgumentException("Aula non valida o ore prenotate fuori intervallo.");   
+    public OccupazioneAula(Aula aula, int orePrenotate) {   
         this.aula = aula;
         this.orePrenotate = orePrenotate;
     }

@@ -38,8 +38,6 @@ public class Conflitto {
      *      getMotivo() == motivo` e il conflitto rispetta l'invariante.
      */
     public Conflitto(Prenotazione candidata, Prenotazione esistente, MotivoConflitto motivo) {
-        if (candidata == null || esistente == null || motivo == null)
-            throw new IllegalArgumentException("Candidata, esistente e motivo non possono essere null.");
         this.candidata = candidata;
         this.esistente = esistente;
         this.motivo = motivo;

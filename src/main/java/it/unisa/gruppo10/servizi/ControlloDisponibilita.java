@@ -32,8 +32,6 @@ public class ControlloDisponibilita {
      *       nell'archivio ricevuto.
      */
     public ControlloDisponibilita(Archivio archivio) {
-        if(archivio == null)
-            throw new IllegalArgumentException("L'archivio non può essere nullo");
         this.archivio = archivio;
     }
 
@@ -61,8 +59,6 @@ public class ControlloDisponibilita {
      * @see it.unisa.gruppo10.modello.FasciaOraria::sovrapponeA
      */
     public List<Conflitto> trovaConflitti(Prenotazione candidata, Prenotazione daIgnorare) {
-        if(candidata == null)
-            throw new IllegalArgumentException("La prenotazione da verificare non può essere nulla");
         List<Conflitto> conflitti = new ArrayList<>();
         for (Prenotazione esistente : archivio.getPrenotazioni()) {
             if (daIgnorare == null || !esistente.equals(daIgnorare)) {
