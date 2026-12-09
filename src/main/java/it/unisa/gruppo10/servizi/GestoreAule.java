@@ -2,14 +2,17 @@
  * @file GestoreAule.java
  * @brief Classe dei servizi che gestisce le operazioni sulle aule.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Giada Primavera (implementazione classe)
  */
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Archivio;
 import it.unisa.gruppo10.modello.Aula;
+import it.unisa.gruppo10.modello.Prenotazione;
 import it.unisa.gruppo10.modello.DatiNonValidiException;
+import java.util.*;
 import java.time.Clock;
-import java.util.List;
+import java.time.LocalDateTime;
 
 /**
  * @brief Le operazioni sulle aule: inserimento, modifica, eliminazione, elenco e ricerche.
@@ -36,7 +39,8 @@ public class GestoreAule {
      *       ricevuti.
      */
     public GestoreAule(Archivio archivio, Clock orologio) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.archivio = archivio;
+        this.orologio = orologio;
     }
 
     /**
@@ -53,9 +57,13 @@ public class GestoreAule {
      *         (ad esempio vuoto, negativo o fuori formato) oppure se esiste già
      *         un'aula con lo stesso codice. L'archivio non cambia.
      */
-    public Aula inserisci(String codice, String nome, String edificio, int piano, int capienza)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public Aula inserisci(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException {
+        Aula r= new Aula(codice, nome, edificio, piano, capienza);
+        if(cercaPerCodice(r.getCodice())!=null){
+            throw new DatiNonValidiException("codice", "Esiste già un'aula con lo stesso codice");
+        }
+        archivio.aggiungiAula(r);
+        return r;
     }
 
     /**
@@ -72,9 +80,8 @@ public class GestoreAule {
      * @throws DatiNonValidiException se uno dei nuovi dati inseriti non è
      *         valido (ad esempio vuoto o negativo). L'aula non cambia.
      */
-    public void modifica(Aula aula, String nome, String edificio, int piano, int capienza)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public void modifica(Aula aula, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException {
+        aula.modifica(nome,edificio,piano,capienza);
     }
 
     /**
@@ -86,7 +93,14 @@ public class GestoreAule {
      * @post l'archivio non cambia.
      */
     public int contaPrenotazioniFuture(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDateTime adesso = LocalDateTime.now(orologio);
+        int conta = 0;
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (aula.equals(p.getAula()) && p.isFutura(adesso)) {
+                conta++;
+            }
+        }
+        return conta;
     }
 
     /**
@@ -103,7 +117,7 @@ public class GestoreAule {
      * @see Archivio::rimuoviAula
      */
     public void elimina(Aula aula) {
-        throw new UnsupportedOperationException("Da implementare");
+        archivio.rimuoviAula(aula);
     }
 
     /**
@@ -111,7 +125,14 @@ public class GestoreAule {
      * @return le aule ordinate per codice; lista vuota se non ci sono aule.
      */
     public List<Aula> elenco() {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> aule= new ArrayList<>(archivio.getAule());
+        Collections.sort(aule, new Comparator<Aula>() {
+            @Override
+            public int compare(Aula a1, Aula a2) {
+                return a1.getCodice().compareToIgnoreCase(a2.getCodice());
+            }
+        });
+        return aule;
     }
 
     /**
@@ -122,7 +143,20 @@ public class GestoreAule {
      *         corrisponde.
      */
     public List<Aula> cercaPerNome(String testo) {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        if (testo == null || testo.trim().isEmpty()) {
+            return elenco();
+        }
+
+        List<Aula> risultato = new ArrayList<>();
+
+        for (Aula a : elenco()) {
+            if (a.getNome() != null && a.getNome().toLowerCase().contains(testo.trim().toLowerCase())) {
+                risultato.add(a);
+            }
+        }
+
+        return risultato;
     }
 
     /**
@@ -131,7 +165,7 @@ public class GestoreAule {
      * @return l'aula con quel codice, oppure null se non c'è.
      */
     public Aula cercaPerCodice(String codice) {
-        throw new UnsupportedOperationException("Da implementare");
+        return archivio.cercaAula(codice);
     }
 
     /**
@@ -141,6 +175,14 @@ public class GestoreAule {
      *         codice; lista vuota se nessuna aula ha tanti posti.
      */
     public List<Aula> cercaPerCapienza(int minima) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Aula> risultato = new ArrayList<>();
+
+        for (Aula a : elenco()) {
+            if (a.getCapienza()>=minima) {
+                risultato.add(a);
+            }
+        }
+
+        return risultato;
     }
 }
