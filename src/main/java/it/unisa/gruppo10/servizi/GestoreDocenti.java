@@ -2,14 +2,16 @@
  * @file GestoreDocenti.java
  * @brief Classe dei servizi che gestisce le operazioni sui docenti.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Giada Primavera (implementazione classe)
  */
 package it.unisa.gruppo10.servizi;
 
 import it.unisa.gruppo10.modello.Archivio;
 import it.unisa.gruppo10.modello.DatiNonValidiException;
 import it.unisa.gruppo10.modello.Docente;
-import java.time.Clock;
-import java.util.List;
+import it.unisa.gruppo10.modello.Prenotazione;
+import java.time.*;
+import java.util.*;
 
 /**
  * @brief Le operazioni sui docenti: inserimento, modifica, eliminazione, elenco e ricerche.
@@ -35,7 +37,8 @@ public class GestoreDocenti {
      *       ricevuti.
      */
     public GestoreDocenti(Archivio archivio, Clock orologio) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.archivio = archivio;
+        this.orologio = orologio;
     }
 
     /**
@@ -50,9 +53,13 @@ public class GestoreDocenti {
      *         ad esempio vuoto o con e-mail non nel formato corretto, oppure
      *         se esiste già un docente con la stessa e-mail. L'archivio non cambia.
      */
-    public Docente inserisci(String email, String nome, String cognome)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public Docente inserisci(String email, String nome, String cognome) throws DatiNonValidiException {
+        Docente r= new Docente(email, nome, cognome);
+        if(cercaPerEmail(r.getEmail())!=null){
+            throw new DatiNonValidiException("email", "Esiste già un docente con la stessa email");
+        }
+        archivio.aggiungiDocente(r);
+        return r;
     }
 
     /**
@@ -67,9 +74,8 @@ public class GestoreDocenti {
      * @throws DatiNonValidiException se uno dei nuovi dati inseriti non è valido,
      *         ad esempio vuoto, il docente non cambia.
      */
-    public void modifica(Docente docente, String nome, String cognome)
-            throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Da implementare");
+    public void modifica(Docente docente, String nome, String cognome) throws DatiNonValidiException {
+        docente.modifica(nome,cognome);
     }
 
     /**
@@ -81,7 +87,14 @@ public class GestoreDocenti {
      * @post l'archivio non cambia.
      */
     public int contaPrenotazioniFuture(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDateTime adesso = LocalDateTime.now(orologio);
+        int conta = 0;
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (docente.equals(p.getDocente()) && p.isFutura(adesso)) {
+                conta++;
+            }
+        }
+        return conta;
     }
 
     /**
@@ -97,7 +110,7 @@ public class GestoreDocenti {
      *       sue prenotazioni non sono più nell'archivio.
      */
     public void elimina(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        archivio.rimuoviDocente(docente);
     }
 
     /**
@@ -106,7 +119,18 @@ public class GestoreDocenti {
      *         lista vuota se non ci sono docenti.
      */
     public List<Docente> elenco() {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Docente> docente= new ArrayList<>(archivio.getDocenti());
+        Collections.sort(docente, new Comparator<Docente>() {
+            @Override
+            public int compare(Docente d1, Docente d2) {
+                int cmpCognome = d1.getCognome().compareToIgnoreCase(d2.getCognome());
+                if (cmpCognome != 0) {
+                    return cmpCognome;
+                }
+                return d1.getNome().compareToIgnoreCase(d2.getNome());
+            }
+        });
+        return docente;
     }
 
     /**
@@ -117,7 +141,19 @@ public class GestoreDocenti {
      *         se nessun docente corrisponde.
      */
     public List<Docente> cercaPerNomeOCognome(String testo) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo == null || testo.trim().isEmpty()) {
+            return elenco();
+        }
+
+        List<Docente> risultato = new ArrayList<>();
+
+        for (Docente d : elenco()) {
+            if (d.getNome() != null && d.getNome().toLowerCase().contains(testo.trim().toLowerCase())||d.getCognome() != null && d.getCognome().toLowerCase().contains(testo.trim().toLowerCase())) {
+                risultato.add(d);
+            }
+        }
+
+        return risultato;
     }
 
     /**
@@ -126,6 +162,6 @@ public class GestoreDocenti {
      * @return il docente con quell'e-mail, oppure null se non c'è.
      */
     public Docente cercaPerEmail(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        return archivio.cercaDocente(email);
     }
 }
