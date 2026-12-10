@@ -2,13 +2,38 @@
  * @file AuleController.java
  * @brief Controller della scheda Aule dell'interfaccia grafica.
  * @author Federico Di Prete (commenti Doxygen)
- * @author (implementazione)
+ * @author Giada Primavera (implementazione classe)
  */
 
 package it.unisa.gruppo10.gui;
 
+import it.unisa.gruppo10.modello.Aula;
 import it.unisa.gruppo10.servizi.GestoreAule;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Color;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * @brief Controller della scheda Aule: tabella delle aule, ricerca e pulsanti
@@ -18,6 +43,34 @@ import javafx.fxml.FXML;
  *        GestoreAule e mostra il risultato o eventualmente l'eccezione.
  */
 public class AuleController {
+    @FXML
+    private ComboBox<String> comboCriterio;
+    @FXML
+    private TextField campoRicerca;
+    @FXML
+    private Button btnCerca;
+    @FXML
+    private Label labelErroreRicerca;
+    @FXML
+    private TableView<Aula> tabellaAule;
+    @FXML
+    private TableColumn<Aula, String> colCodice;
+    @FXML
+    private TableColumn<Aula, String> colNome;
+    @FXML
+    private TableColumn<Aula, String> colEdificio;
+    @FXML
+    private TableColumn<Aula, String> colPiano;
+    @FXML
+    private TableColumn<Aula, String> colCapienza;
+    @FXML
+    private Button btnNuova;
+    @FXML
+    private Button btnModifica;
+    @FXML
+    private Button btnElimina;
+    @FXML
+    private Label labelNumeroAule;
 
     private GestoreAule gestore;
 
@@ -28,7 +81,19 @@ public class AuleController {
      * @post la tabella mostra tutte le aule, ordinate per codice
      */
     public void inizializza(GestoreAule gestore) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (this.gestore == null) {
+            this.gestore = gestore;
+            colCodice.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getCodice()));
+            colNome.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getNome()));
+            colEdificio.setCellValueFactory(r -> new SimpleStringProperty(r.getValue().getEdificio()));
+            colPiano.setCellValueFactory(r -> new SimpleStringProperty(String.valueOf(r.getValue().getPiano())));
+            colCapienza.setCellValueFactory(r -> new SimpleStringProperty(String.valueOf(r.getValue().getCapienza())));
+            for (TableColumn<Aula, ?> colonna : tabellaAule.getColumns()) colonna.setSortable(false);
+            btnModifica.disableProperty().bind(tabellaAule.getSelectionModel().selectedItemProperty().isNull());
+            btnElimina.disableProperty().bind(tabellaAule.getSelectionModel().selectedItemProperty().isNull());
+        }
+        this.gestore = gestore;
+        aggiornaTabella();
     }
 
     /**
@@ -38,7 +103,21 @@ public class AuleController {
      */
     @FXML
     public void nuova() {
-        throw new UnsupportedOperationException("Da implementare");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ModuloAula.fxml"));
+            Parent root = loader.load();
+            ModuloAulaController controller = loader.getController();
+            controller.inizializza(gestore);
+            Stage finestra = new Stage();
+            finestra.initOwner(tabellaAule.getScene().getWindow());
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setTitle("Nuova aula");
+            finestra.setScene(new Scene(root));
+            finestra.showAndWait();
+            if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();
+        } catch (IOException e) {
+            new Alert(Alert.AlertType.ERROR, "Impossibile aprire il modulo: " + e.getMessage()).showAndWait();
+        }
     }
 
     /**
@@ -49,7 +128,24 @@ public class AuleController {
      */
     @FXML
     public void modifica() {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula selezionato = tabellaAule.getSelectionModel().getSelectedItem();
+        if (selezionato == null) return;
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ModuloAula.fxml"));
+            Parent root = loader.load();
+            ModuloAulaController controller = loader.getController();
+            controller.inizializza(gestore);
+            controller.impostaAula(selezionato);
+            Stage finestra = new Stage();
+            finestra.initOwner(tabellaAule.getScene().getWindow());
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setTitle("Modifica aula");
+            finestra.setScene(new Scene(root));
+            finestra.showAndWait();
+            if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();
+        } catch (IOException e) {
+            new Alert(Alert.AlertType.ERROR, "Impossibile aprire il modulo: " + e.getMessage()).showAndWait();
+        }
     }
 
     /**
@@ -66,7 +162,14 @@ public class AuleController {
      */
     @FXML
     public void elimina() {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula selezionato = tabellaAule.getSelectionModel().getSelectedItem();
+        if (selezionato == null) return;
+        int future = gestore.contaPrenotazioniFuture(selezionato);
+        Alert domanda = new Alert(Alert.AlertType.CONFIRMATION, "Eliminare aula e tutte le sue prenotazioni? Prenotazioni future: " + future, ButtonType.OK, ButtonType.CANCEL);
+        if (domanda.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            gestore.elimina(selezionato);
+            cerca();
+        }
     }
 
     /**
@@ -84,7 +187,32 @@ public class AuleController {
      */
     @FXML
     public void cerca() {
-        throw new UnsupportedOperationException("Da implementare");
+        labelErroreRicerca.setText("");
+        campoRicerca.setBorder(null);
+        String testo = campoRicerca.getText().trim();
+        String criterio = comboCriterio.getValue();
+        List<Aula> risultati;
+        if ("Codice".equals(criterio) && !testo.isEmpty()) {
+            Aula trovata = gestore.cercaPerCodice(testo);
+            risultati = new ArrayList<>();
+            if (trovata != null) risultati.add(trovata);
+        } else if ("Capienza minima".equals(criterio) && !testo.isEmpty()) {
+            try {
+                int minima = Integer.parseInt(testo);
+                if (minima <= 0) throw new NumberFormatException();
+                risultati = gestore.cercaPerCapienza(minima);
+            } catch (NumberFormatException e) {
+                labelErroreRicerca.setText("La capienza minima deve essere un numero intero positivo.");
+                campoRicerca.setBorder(new Border(new BorderStroke(Color.FIREBRICK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, new BorderWidths(2))));
+                return;
+            }
+        } else if ("Nome".equals(criterio) && !testo.isEmpty()) {
+            risultati = gestore.cercaPerNome(testo);
+        } else {
+            risultati = gestore.elenco();
+        }
+        tabellaAule.setItems(FXCollections.observableArrayList(risultati));
+        labelNumeroAule.setText(risultati.isEmpty() ? "Nessuna aula trovata" : risultati.size() + " aule");
     }
 
     /**
@@ -93,6 +221,8 @@ public class AuleController {
      * @post la tabella mostra tutte le aule, ordinate per codice.
      */
     private void aggiornaTabella() {
-        throw new UnsupportedOperationException("Da implementare");
+        comboCriterio.setValue("Tutte");
+        campoRicerca.clear();
+        cerca();
     }
 }
