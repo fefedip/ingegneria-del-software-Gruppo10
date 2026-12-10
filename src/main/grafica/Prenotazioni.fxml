@@ -52,14 +52,14 @@
                         <Label fx:id="labelErroreFiltri" text="" wrapText="true" />
                         <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colData" prefWidth="105.0" text="Data" />
-                                <TableColumn fx:id="colOraInizio" prefWidth="75.0" text="Inizio" />
-                                <TableColumn fx:id="colOraFine" prefWidth="75.0" text="Fine" />
-                                <TableColumn fx:id="colAula" prefWidth="105.0" text="Aula" />
-                                <TableColumn fx:id="colDocente" prefWidth="175.0" text="Docente" />
-                                <TableColumn fx:id="colTipo" prefWidth="115.0" text="Tipo attività" />
-                                <TableColumn fx:id="colDenominazione" prefWidth="245.0" text="Denominazione" />
-                                <TableColumn fx:id="colSerie" prefWidth="75.0" text="Serie" />
+                                <TableColumn fx:id="colData" prefWidth="105.0" sortable="false" text="Data" />
+                                <TableColumn fx:id="colOraInizio" prefWidth="75.0" sortable="false" text="Inizio" />
+                                <TableColumn fx:id="colOraFine" prefWidth="75.0" sortable="false" text="Fine" />
+                                <TableColumn fx:id="colAula" prefWidth="105.0" sortable="false" text="Aula" />
+                                <TableColumn fx:id="colDocente" prefWidth="175.0" sortable="false" text="Docente" />
+                                <TableColumn fx:id="colTipo" prefWidth="115.0" sortable="false" text="Tipo attività" />
+                                <TableColumn fx:id="colDenominazione" prefWidth="245.0" sortable="false" text="Denominazione" />
+                                <TableColumn fx:id="colSerie" prefWidth="75.0" sortable="false" text="Serie" />
                             </columns>
                             <placeholder>
                                 <Label text="Nessuna prenotazione da visualizzare" />
@@ -108,11 +108,11 @@
                         <Label fx:id="labelErroreRicerca" text="" wrapText="true" />
                         <TableView fx:id="tabellaAuleLibere" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colCodiceAulaLibera" prefWidth="120.0" text="Codice" />
-                                <TableColumn fx:id="colNomeAulaLibera" prefWidth="260.0" text="Nome" />
-                                <TableColumn fx:id="colEdificioAulaLibera" prefWidth="220.0" text="Edificio" />
-                                <TableColumn fx:id="colPianoAulaLibera" prefWidth="100.0" text="Piano" />
-                                <TableColumn fx:id="colCapienzaAulaLibera" prefWidth="140.0" text="Capienza" />
+                                <TableColumn fx:id="colCodiceAulaLibera" prefWidth="120.0" sortable="false" text="Codice" />
+                                <TableColumn fx:id="colNomeAulaLibera" prefWidth="260.0" sortable="false" text="Nome" />
+                                <TableColumn fx:id="colEdificioAulaLibera" prefWidth="220.0" sortable="false" text="Edificio" />
+                                <TableColumn fx:id="colPianoAulaLibera" prefWidth="100.0" sortable="false" text="Piano" />
+                                <TableColumn fx:id="colCapienzaAulaLibera" prefWidth="140.0" sortable="false" text="Capienza" />
                             </columns>
                             <placeholder>
                                 <Label text="Esegui una ricerca per visualizzare le aule disponibili" />
