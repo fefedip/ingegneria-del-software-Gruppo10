@@ -2,7 +2,7 @@
  * @file ModuloDocenteController.java
  * @brief Controller della finestra per inserire o modificare un docente.
  * @author Federico Di Prete (commenti Doxygen)
- * @author (implementazione)
+ * @author Giada Primavera (implementazione)
  */
 
 package it.unisa.gruppo10.gui;
@@ -11,12 +11,38 @@ import it.unisa.gruppo10.modello.DatiNonValidiException;
 import it.unisa.gruppo10.modello.Docente;
 import it.unisa.gruppo10.servizi.GestoreDocenti;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
+import javafx.stage.Stage;
 
 /**
  * @brief Controller della finestra con i campi di un docente, usata sia per
  *        inserire sia per modificare.
  */
 public class ModuloDocenteController {
+    @FXML
+    private Label labelTitolo;
+    @FXML
+    private TextField campoEmail;
+    @FXML
+    private TextField campoNome;
+    @FXML
+    private TextField campoCognome;
+    @FXML
+    private Label labelErrore;
+    @FXML
+    private Button btnAnnulla;
+    @FXML
+    private Button btnConferma;
 
     private GestoreDocenti gestore;
     /** Il docente da modificare, oppure null per un inserimento. */
@@ -30,7 +56,8 @@ public class ModuloDocenteController {
      * @post la finestra è pronta per inserire un nuovo docente.
      */
     public void inizializza(GestoreDocenti gestore) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.gestore = gestore;
+        this.docente = null;
     }
 
     /**
@@ -43,7 +70,12 @@ public class ModuloDocenteController {
      *       uno nuovo.
      */
     public void impostaDocente(Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.docente = docente;
+        labelTitolo.setText("Modifica docente");
+        campoEmail.setText(docente.getEmail());
+        campoNome.setText(docente.getNome());
+        campoCognome.setText(docente.getCognome());
+        campoEmail.setDisable(true);
     }
 
     /**
@@ -57,7 +89,19 @@ public class ModuloDocenteController {
      */
     @FXML
     public void conferma() {
-        throw new UnsupportedOperationException("Da implementare");
+        labelErrore.setText("");
+        campoEmail.setBorder(null);
+        campoNome.setBorder(null);
+        campoCognome.setBorder(null);
+        try {
+            if (docente == null) gestore.inserisci(campoEmail.getText(), campoNome.getText(), campoCognome.getText());
+            else gestore.modifica(docente, campoNome.getText(), campoCognome.getText());
+            new Alert(Alert.AlertType.INFORMATION, "Dati registrati nell’archivio.").showAndWait();
+            btnConferma.getScene().getRoot().setUserData(Boolean.TRUE);
+            ((Stage) btnConferma.getScene().getWindow()).close();
+        } catch (DatiNonValidiException e) {
+            evidenziaErrore(e);
+        }
     }
 
     /**
@@ -66,7 +110,7 @@ public class ModuloDocenteController {
      */
     @FXML
     public void annulla() {
-        throw new UnsupportedOperationException("Da implementare");
+        ((Stage) btnAnnulla.getScene().getWindow()).close();
     }
 
     /**
@@ -74,6 +118,16 @@ public class ModuloDocenteController {
      * @param[in] e l'eccezione lanciata dal gestore.
      */
     private void evidenziaErrore(DatiNonValidiException e) {
-        throw new UnsupportedOperationException("Da implementare");
+        labelErrore.setText(e.getMessage());
+        Region campo = null;
+        switch (e.getCampo()) {
+            case "email": campo = campoEmail; break;
+            case "nome": campo = campoNome; break;
+            case "cognome": campo = campoCognome; break;
+        }
+        if (campo != null) {
+            campo.setBorder(new Border(new BorderStroke(Color.FIREBRICK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, new BorderWidths(2))));
+            campo.requestFocus();
+        }
     }
 }
