@@ -2,7 +2,7 @@
  * @file CalendarioController.java
  * @brief Controller della vista calendario settimanale dell'interfaccia grafica.
  * @author Federico Di Prete (commenti Doxygen)
- * @author (implementazione)
+ * @author (implementazione): Luca Fruncillo
  */
 
 package it.unisa.gruppo10.gui;
