@@ -179,6 +179,7 @@ public class DocentiController {
             risultati = gestore.elenco();
         }
         tabellaDocenti.setItems(FXCollections.observableArrayList(risultati));
+        tabellaDocenti.refresh();
         labelNumeroDocenti.setText(risultati.isEmpty() ? "Nessun docente trovato" : risultati.size() + " docenti");
     }
 
