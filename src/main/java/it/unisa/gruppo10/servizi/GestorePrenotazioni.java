@@ -2,6 +2,7 @@
  * @file GestorePrenotazioni.java
  * @brief Classe dei servizi che gestisce le operazioni sulle prenotazioni.
  * @author Francesco Gargiulo (commenti Doxygen)
+ * @author Francesco Gargiulo (implementazione)
  */
 
 package it.unisa.gruppo10.servizi;
