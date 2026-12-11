@@ -30,12 +30,12 @@
         <content>
             <GridPane fx:id="grigliaCalendario" gridLinesVisible="true" minWidth="690.0">
                 <columnConstraints>
-                    <ColumnConstraints minWidth="72.0" prefWidth="72.0" maxWidth="72.0"/>
-                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
-                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
-                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
-                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
-                    <ColumnConstraints minWidth="120.0" hgrow="ALWAYS" fillWidth="true"/>
+                    <ColumnConstraints halignment="CENTER" hgrow="NEVER" minWidth="100.0" prefWidth="105.0" />
+                    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="180.0" />
+                    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="180.0" />
+                    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="180.0" />
+                    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="180.0" />
+                    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="180.0" />
                 </columnConstraints>
                 <rowConstraints>
                     <RowConstraints minHeight="36.0" prefHeight="36.0"/>
