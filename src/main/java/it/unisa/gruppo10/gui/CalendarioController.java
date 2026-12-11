@@ -98,8 +98,7 @@ public class CalendarioController {
     private final Color[] colori = {Color.LIGHTBLUE, Color.LIGHTPINK, Color.LIGHTGREEN, Color.KHAKI, Color.PLUM, Color.LIGHTGRAY}; //array colori per tipi di attività
 
     private GestorePrenotazioni gestore; //gestisce operazioni sulle prenotazioni
-    private GestoreAule gestoreAule; //mi da l'elenco delle aule
-    private GestoreDocenti gestoreDocenti; // elendo dei docenti
+    
 
     /**
      * @brief Riceve i servizi e prepara la scelta dell'aula o del docente.
