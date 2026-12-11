@@ -103,7 +103,7 @@ public class App extends Application {
         stage.setTitle("Gestione prenotazioni aule - Gruppo 10");
         stage.setScene(new Scene(root));
 
-        //gestione chiusura finestra senza premere salva
+        //gestione chiusura finestra in casi limite(Errore di scrittura o File originale danneggiato non sovrascritto)
         stage.setOnCloseRequest(e -> {
             controller.salva();
             if (!Boolean.TRUE.equals(root.getUserData())) {
