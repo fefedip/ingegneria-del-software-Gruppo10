@@ -212,6 +212,7 @@ public class AuleController {
             risultati = gestore.elenco();
         }
         tabellaAule.setItems(FXCollections.observableArrayList(risultati));
+        tabellaAule.refresh();
         labelNumeroAule.setText(risultati.isEmpty() ? "Nessuna aula trovata" : risultati.size() + " aule");
     }
 
