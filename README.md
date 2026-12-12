@@ -38,7 +38,7 @@ REALIZZATA PER: Progetto del corso di Ingegneria del Software, Università degli
 
 - **Java 8 e JavaFX:** come richiesto dalla consegna del progetto. Ho scelto Azul Zulu FX 8 per linux perché include già JavaFX.
 - **Maven:** utilizzato per automatizzare la compilazione, la gestione delle dipendenze e l'esecuzione dei test. Tutte le configurazioni le ho raccolte nel file `pom.xml`.
-- **JUnit 5:** utilizzato per verificare automaticamente il funzionamento del codice e controllare che le modifiche successive non compromettano le funzionalità già implementate.
+- **JUnit 5:** utilizzato per verificare automaticamente il funzionamento del codice e controllare che le modifiche successive non compromettano le funzionalità già implementate, praticamente funge come una sorta di test di regressione anche.
 
 Non è necessario installare Maven manualmente: ho inserito nel repository il Maven Wrapper (`mvnw` su Linux, `mvnw.cmd` su Windows) per garantire che tutti utilizzino la stessa versione di Maven (3.9.9). Questa scelta è stata particolarmente utile visto che io e i miei compagni utilizziamo SO differenti.
 
@@ -93,11 +93,11 @@ L'applicazione si può avviare direttamente da terminale, dopo aver compilato il
 java -cp target/classes it.unisa.gruppo10.gui.App
 ```
 
-In alternativa, in Visual Studio Code, aprire la cartella del repository, selezionare come JDK del progetto il JDK 8 con JavaFX, aprire `src/main/java/it/unisa/gruppo10/gui/App.java` e scegliere **Run**.
+In alternativa, in Visual Studio Code, aprire la cartella del repository, selezionare come JDK del progetto il JDK 8 con JavaFX, aprire `src/main/java/it/unisa/gruppo10/gui/App.java` e premete il pulsante **Run**.
 
 ### Packaging del progetto
 
-Per compilare il progetto, eseguire tutti i test e generare il file JAR:
+Per compilare il progetto ed eseguire tutti i test:
 
 Su Linux:
 
@@ -111,7 +111,6 @@ Su Windows:
 .\mvnw.cmd clean package
 ```
 
-Il file JAR viene generato nella cartella `target`.
 
 ### Dove vengono salvati i dati
 
@@ -120,7 +119,6 @@ L'archivio viene salvato nel file `archivio-prenotazioni-aule.dat`, nella cartel
 - Linux: `/home/<utente>/archivio-prenotazioni-aule.dat`
 - Windows: `C:\Users\<utente>\archivio-prenotazioni-aule.dat`
 
-Al primo avvio il file non esiste e l'applicazione parte con un archivio vuoto. Se il file esiste ma è danneggiato, l'applicazione lo segnala, parte con un archivio vuoto e non sovrascrive il file originale senza la conferma dell'operatore.
 
 ## Struttura del repository
 
@@ -132,14 +130,13 @@ docs/
   design/              Documento di progettazione
   doxygen/             Pagina iniziale della documentazione Doxygen
 documentazione/
-  html/                Documentazione generata con Doxygen
+  html/                Documentazione generata con Doxygen da terminale
 src/
   main/
-    java/              Codice sorgente Java
-    grafica/           Schermate dell'interfaccia in formato FXML
+    java/              Codice Java
+    grafica/           Schermate dell'interfaccia 
   test/
     java/              Test automatici JUnit
-target/                File generati da Maven (non versionati)
 pom.xml                Configurazione Maven
 mvnw                   Maven Wrapper per Linux
 mvnw.cmd               Maven Wrapper per Windows
@@ -149,32 +146,20 @@ Doxyfile               Configurazione di Doxygen
 README.md              Descrizione e istruzioni del progetto
 ```
 
-I file FXML sono stati separati dal codice Java e si trovano in `src/main/grafica`. Il `pom.xml` li copia in `target/classes/it/unisa/gruppo10/gui` durante la build, così i controller possono caricarli con `getClass().getResource("NomeSchermata.fxml")`.
-
-La cartella `target` viene generata automaticamente da Maven e contiene le classi compilate, le risorse grafiche, i report dei test e il file JAR dopo il packaging. Non viene quindi caricata sul repository.
+I file FXML sono stati separati dal codice Java e si trovano in `src/main/grafica`. Ho aggiornato `pom.xml` e quindi li copia in `target/classes/it/unisa/gruppo10/gui` durante la build, così i controller possono caricarli con `getClass().getResource("NomeSchermata.fxml")`.
 
 ## Come funziona
 
-Il codice è diviso in quattro package, tutti dentro `it.unisa.gruppo10`:
+Il codice è diviso in quattro package, tutti all'interno di `it.unisa.gruppo10`:
 
-| Package | Contenuto |
-|---|---|
-| `modello` | I dati: `Aula`, `Docente`, `Prenotazione`, `SerieRicorrente`, `FasciaOraria` e l'`Archivio` che li contiene. Ogni classe controlla i vincoli sui propri dati. |
-| `servizi` | Le operazioni dell'operatore e le regole che riguardano più oggetti insieme, come il controllo dei conflitti e la preparazione delle serie. |
-| `persistenza` | Il salvataggio dell'archivio su file e il caricamento all'avvio. |
-| `gui` | I controller delle schermate JavaFX. |
+- `modello`: contiene le classi che rappresentano i dati e i relativi vincoli.
+- `servizi`: contiene le operazioni sulle aule, sui docenti e sulle prenotazioni.
+- `persistenza`: si occupa del salvataggio e del caricamento dell'archivio.
+- `gui`: contiene i controller dell'interfaccia grafica.
 
-Le principali dipendenze tra i package sono:
+Abbiamo seguito il pattern MVC, separando l'interfaccia grafica (file FXML) dalla gestione degli eventi (controller) e dalla logica del programma.
 
-```text
-gui  →  servizi  →  modello
-            ↓           ↑
-        persistenza ────┘
-```
-
-Anche la GUI utilizza gli oggetti del modello. I servizi accedono alla persistenza attraverso l'interfaccia `PersistenzaArchivio`, mentre `App` si occupa di creare l'implementazione concreta della persistenza e di collegare i vari componenti.
-
-L'interfaccia segue il pattern MVC: i file FXML sono la vista, le classi `*Controller` ricevono gli eventi e chiamano i servizi. Modello, servizi e persistenza non dipendono dalla grafica.
+Questa separazione ci permette di modificare la grafica senza intervenire sulla logica e di eseguire i test JUnit senza avviare l'interfaccia grafica.
 
 ### Esempio: inserimento di una prenotazione ricorrente
 
@@ -257,11 +242,10 @@ Al termine dell'esecuzione, Maven mostra un riepilogo contenente:
 - `Errors`: numero di test terminati con errori.
 - `Skipped`: numero di test non eseguiti.
 
-La corretta esecuzione di tutti i test è indicata da `BUILD SUCCESS`, con zero fallimenti, errori e test saltati.
 
 ### Test prestazionali (NF1 e NF2)
 
-La classe `PrestazioniTest`, nel package di test `it.unisa.gruppo10.prestazioni`, verifica il rispetto dei requisiti prestazionali definiti nella sezione 3.1 dell'SRS.
+La classe `PrestazioniTest`, nel package di test `it.unisa.gruppo10.prestazioni`, verifica il rispetto dei requisiti prestazionali definiti nella sezione 3.1 del pdf SRS.
 
 I test utilizzano un archivio di riferimento costituito da:
 
@@ -274,8 +258,6 @@ La temporizzazione viene effettuata mediante l'annotazione JUnit:
 ```java
 @Timeout(value = 1, unit = TimeUnit.SECONDS)
 ```
-
-Il tempo necessario alla preparazione dell'archivio nel metodo `setUp()` non rientra nel timeout del singolo test.
 
 #### Esecuzione dei soli test prestazionali
 
@@ -322,22 +304,23 @@ Ad esempio:
 <testcase name="testNF2PreparazioneSerieEntroUnSecondo" time="0.008"/>
 ```
 
-I valori corrispondono rispettivamente a 31 ms e 8 ms.
-
-Un test prestazionale viene superato se le asserzioni risultano soddisfatte e il timeout di 1 secondo viene rispettato.
+Quindi corrispondono rispettivamente a 31 ms e 8 ms.
 
 #### Risultati rilevati
 
-| Requisito | Operazione | Tempo massimo | Tempo rilevato |
-|---|---|---:|---:|
-| NF1 | Ricerca delle aule disponibili | 1000 ms | 31 ms |
-| NF2 | Generazione di una serie di 12 mesi su 3 giorni settimanali, incluso il controllo dei conflitti | 1000 ms | 8 ms |
+- **NF1 - Ricerca delle aule disponibili:** 31 ms.
+- **NF2 - Generazione della serie ricorrente con controllo dei conflitti:** 8 ms.
 
-I tempi riportati si riferiscono a una singola esecuzione dei test e possono variare in base all'hardware, al sistema operativo, alla JVM e al carico della macchina.
+Entrambi i tempi sono inferiori al limite di 1 secondo stabilito nell'SRS.
 
-I tempi registrati da Surefire riguardano i test e non esclusivamente le chiamate ai metodi dei servizi.
+Ovviamente i test variano in base al pc utilizzato, in questo caso, come anche scritto nell'SRS la macchina di riferimento era
+(HP Omen 16), con le seguenti caratteristiche:
 
-La macchina di riferimento per la verifica dei requisiti prestazionali è quella specificata nell'SRS.
+- Processore Intel Core Ultra 7 255H (16 core).
+- 32 GB di RAM.
+- Fedora Linux 44.
+- JDK 8 (Azul Zulu FX).
+- Maven 3.9.9.
 
 ## Documentazione
 
@@ -353,7 +336,7 @@ doxygen Doxyfile
 
 La documentazione viene generata in `documentazione/html/`: per consultarla aprire `documentazione/html/index.html` nel browser.
 
-Gli eventuali avvisi generati da Doxygen sono disponibili nel file `documentazione/avvisi.txt`.
+Ho configurato il `Doxyfile` in modo da salvare gli eventuali avvisi nel file `documentazione/avvisi.txt`, così da poterli consultare e correggere più facilmente. Il file è escluso dal versionamento perché viene generato automaticamente.
 
 ## Gruppo 10
 
