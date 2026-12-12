@@ -93,4 +93,51 @@ public class PrestazioniTest {
         assertEquals(40, archivio.getPrenotazioni().size());
     }
 
+    /**
+     * @brief NF1: la ricerca delle aule libere finisce entro 1 secondo.
+     *
+     *        Mercoledì 13/01/2027 dalle 14:30 alle 16:30 non c'è nessuna
+     *        prenotazione,
+     *        quindi tutte le 8 aule devono risultare libere.
+     */
+    @Test
+    @Timeout(value = 1, unit = TimeUnit.SECONDS)
+    public void testNF1RicercaAuleLibereEntroUnSecondo() throws Exception {
+        FasciaOraria fascia = new FasciaOraria(LocalDate.of(2027, 1, 13), LocalTime.of(14, 30), LocalTime.of(16, 30));
+
+        List<Aula> libere = gestore.cercaAuleLibere(fascia, 0); // 0 perche' non filtro per capienza
+
+        assertEquals(8, libere.size());
+    }
+
+    /**
+     * @brief NF2: una serie di 12 mesi su 3 giorni settimanali (circa 150
+     *        occorrenze), con il controllo dei conflitti, si prepara entro 1
+     *        secondo.
+     *
+     *        Serie lunedì, mercoledì e venerdì dall'11/01/2027 all'11/01/2028: 157
+     *        date.
+     *        L'aula A1 è già occupata nella fascia scelta l'11, il 13 e il 15
+     *        gennaio,
+     *        quindi le occorrenze libere sono 154.
+     */
+    @Test
+    @Timeout(value = 1, unit = TimeUnit.SECONDS)
+    public void testNF2PreparazioneSerieEntroUnSecondo() throws Exception {
+        Set<DayOfWeek> giorni = new HashSet<>();
+        giorni.add(DayOfWeek.MONDAY);
+        giorni.add(DayOfWeek.WEDNESDAY);
+        giorni.add(DayOfWeek.FRIDAY);
+
+        LocalDate inizio = LocalDate.of(2027, 1, 11);
+        SerieRicorrente serie = new SerieRicorrente(inizio, inizio.plusMonths(12), giorni);
+
+        // preparo la serie controllando i conflitti, non devo ancora inserirla
+        AnteprimaSerie anteprima = gestore.preparaSerie(aule[0], docenti[0], TipoAttivita.LEZIONE, "Serie annuale",
+                LocalTime.of(8, 30), LocalTime.of(10, 30), serie);
+
+        assertEquals(157, serie.generaDate().size());
+        assertEquals(154, anteprima.getNumeroOccorrenze());
+    }
+
 }
