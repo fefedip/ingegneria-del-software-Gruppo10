@@ -11,3 +11,25 @@ REALIZZATA PER: Progetto del corso di Ingegneria del Software, Università degli
 - Vista calendario settimanale per aula o per docente e statistiche di occupazione delle aule.
 - Salvataggio su file, automatico alla chiusura e manuale con il comando "Salva".
 - 142 test JUnit su modello, servizi e persistenza, compresi i test temporizzati dei requisiti di prestazione.
+
+## Funzionalità
+
+**Aule e docenti**
+
+- Inserimento, modifica ed eliminazione di aule e docenti.
+- Ricerca delle aule per codice, nome o capienza minima; ricerca dei docenti per e-mail, nome o cognome.
+- L'eliminazione di un'aula o di un docente cancella anche le sue prenotazioni. Prima della conferma il programma indica quante prenotazioni future verranno cancellate.
+
+**Prenotazioni**
+
+- Ricerca delle aule libere in una data e in una fascia oraria, con eventuale capienza minima.
+- Prenotazione singola o ricorrente (dal lunedì al venerdì, dalle 8:30 alle 18:30).
+- Controllo dei conflitti: aula già occupata o docente già impegnato.
+- Per le serie ricorrenti, un report mostra le occorrenze in conflitto e permette di inserire solo quelle libere.
+- Elenco delle prenotazioni con filtri per aula, docente e intervallo di date.
+- Modifica di una singola prenotazione futura, cancellazione di una prenotazione e cancellazione delle occorrenze future di una serie.
+
+**Calendari e Statistiche**
+
+- Calendario settimanale per aula o per docente, con un colore per ogni tipo di attività e la relativa legenda.
+- Percentuale di occupazione di ogni aula in una settimana scelta, in ordine decrescente.
