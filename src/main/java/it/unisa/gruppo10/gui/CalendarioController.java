@@ -269,16 +269,11 @@ public class CalendarioController {
             blocco.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
             blocco.setMinSize(0, 0);
 
-            //assegna il colore al blocco nel calendario in abse al tipo di attività
-            blocco.setBackground(
-                new Background(
-                    new BackgroundFill(
-                        colori[p.getTipo().ordinal()], 
-                        CornerRadii.EMPTY, 
-                        Insets.EMPTY
-                    )
-                )
-             );
+            Color colore = colori[p.getTipo().ordinal()];
+            blocco.setStyle(String.format("-fx-background-color: #%02x%02x%02x;",
+                    (int) Math.round(colore.getRed() * 255),
+                    (int) Math.round(colore.getGreen() * 255),
+                    (int) Math.round(colore.getBlue() * 255)));
 
             blocco.setOnAction(e -> {
                 selezionata = p; //memorizza prenotazione
