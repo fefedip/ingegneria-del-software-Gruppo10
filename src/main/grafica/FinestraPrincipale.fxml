@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
+
 <?import java.lang.String?>
 <?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <BorderPane xmlns="http://javafx.com/javafx/8.0.60" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.FinestraPrincipaleController" prefWidth="1200.0" prefHeight="800.0">
+
     <top>
-        <VBox spacing="8.0">
-            <padding>
-                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
-            </padding>
-            <HBox spacing="10.0" alignment="CENTER_LEFT">
-                <Label text="Gestione prenotazioni aule"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="btnSalva" text="Salva" onAction="#salva"/>
-            </HBox>
-            <Label text="Gruppo 10 · Segreteria"/>
-        </VBox>
+        <StackPane styleClass="intestazione" prefHeight="90.0">
+            <VBox alignment="CENTER" spacing="5.0">
+                <Label text="Gestione prenotazioni aule" styleClass="titolo-app"/>
+                <Label text="Gruppo 10 · Segreteria" styleClass="sottotitolo-app"/>
+            </VBox>
+            <Button fx:id="btnSalva" text="Salva" onAction="#salva" StackPane.alignment="CENTER_RIGHT"/>
+        </StackPane>
     </top>
+
     <center>
         <TabPane fx:id="schede" tabClosingPolicy="UNAVAILABLE">
             <tabs>
@@ -49,6 +49,7 @@
             </tabs>
         </TabPane>
     </center>
+
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <padding>
@@ -57,4 +58,5 @@
             <Label fx:id="labelStatoArchivio" text=""/>
         </HBox>
     </bottom>
+
 </BorderPane>

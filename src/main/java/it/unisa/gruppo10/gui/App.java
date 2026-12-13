@@ -96,6 +96,12 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("FinestraPrincipale.fxml"));
         Parent root = loader.load();
 
+        //file css
+        root.getStylesheets().add(
+            getClass().getResource("stile.css").toExternalForm()
+        );
+
+
         //passa tutti i servizi creati al controller principale
         FinestraPrincipaleController controller = loader.getController();
         controller.inizializza(gestoreAule, gestoreDocenti, gestorePrenotazioni, statistiche, servizioArchivio);
