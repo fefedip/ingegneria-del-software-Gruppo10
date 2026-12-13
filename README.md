@@ -132,7 +132,7 @@ documentazione/
 src/
   main/
     java/              Codice Java
-    grafica/           Schermate dell'interfaccia e anche foglio di stile
+    view/              Schermate dell'interfaccia e anche foglio di stile
   test/
     java/              Test automatici JUnit
 pom.xml                Configurazione Maven
@@ -144,7 +144,7 @@ Doxyfile               Configurazione di Doxygen
 README.md              Descrizione e istruzioni del progetto
 ```
 
-I file FXML sono stati separati dal codice Java e si trovano in `src/main/grafica`. Ho aggiornato `pom.xml` e quindi li copia in `target/classes/it/unisa/gruppo10/gui` durante la build, così i controller possono caricarli con `getClass().getResource("NomeSchermata.fxml")`.
+I file FXML sono stati separati dal codice Java e si trovano in `src/main/view`. Ho aggiornato `pom.xml` e quindi li copia in `target/classes/it/unisa/gruppo10/gui` durante la build, così i controller possono caricarli con `getClass().getResource("NomeSchermata.fxml")`.
 
 ## Come funziona
 
