@@ -34,6 +34,24 @@ REALIZZATA PER: Progetto del corso di Ingegneria del Software, Università degli
 - Calendario settimanale per aula o per docente, con un colore per ogni tipo di attività e la relativa legenda.
 - Percentuale di occupazione di ogni aula in una settimana scelta, in ordine decrescente.
 
+## Schermate
+
+**Gestione delle aule**
+
+![Scheda Aule](docs/screenshot/aule.png)
+
+**Elenco delle prenotazioni con i filtri**
+
+![Scheda Prenotazioni](docs/screenshot/prenotazioni.png)
+
+**Inserimento di una nuova prenotazione**
+
+![Modulo di nuova prenotazione](docs/screenshot/nuova-prenotazione.png)
+
+**Calendario settimanale**
+
+![Calendario settimanale](docs/screenshot/calendario.png)
+
 ## Requisiti e scelte tecnologiche
 
 - **Java 8 e JavaFX:** come richiesto dalla consegna del progetto. Ho scelto Azul Zulu FX 8 per linux perché include già JavaFX.
