@@ -137,9 +137,19 @@ static final int&#160;</td><td class="memItemRight"><b>DURATA_MAX_MESI</b> = 12<
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Rappresenta la regola di ripetizione di una prenotazione ricorrente. </p>
-<p>Definisce la data di inizio, la data di termine e i giorni della settimana in cui l'attività si ripete. Non è una sottoclasse di <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html" title="Rappresenta l&#39;occupazione di un&#39;aula da parte di un docente in una fascia oraria.">Prenotazione</a>: una serie non "è una" prenotazione, ma un gruppo di prenotazioni. Ogni occorrenza è una <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html" title="Rappresenta l&#39;occupazione di un&#39;aula da parte di un docente in una fascia oraria.">Prenotazione</a> normale che punta alla sua serie.</p>
-<p>La serie esiste finché ha almeno un'occorrenza in archivio: <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Archivio.html" title="Contiene tutte le aule, i docenti e le prenotazioni.">Archivio</a> non tiene una lista separata delle serie e le raggiunge attraverso le occorrenze.</p>
-<dl class="section invariant"><dt>Invariant</dt><dd>dataInizio e dataFine sono giorni dal lunedì al venerdì, con dataInizio &lt; dataFine &lt;= dataInizio + DURATA_MAX_MESI mesi. </dd>
+<pre class="fragment">   Definisce la data di inizio, la data di termine e i giorni della
+   settimana in cui
+   l'attività si ripete.
+   Non è una sottoclasse di Prenotazione: una serie non "è una"
+   prenotazione, ma un gruppo di prenotazioni. Ogni occorrenza è una
+   Prenotazione
+   normale che punta alla sua serie.
+
+   La serie esiste finché ha almeno un'occorrenza in archivio: Archivio
+   non
+   tiene una lista separata delle serie e le raggiunge attraverso le
+   occorrenze.
+</pre><dl class="section invariant"><dt>Invariant</dt><dd>dataInizio e dataFine sono giorni dal lunedì al venerdì, con dataInizio &lt; dataFine &lt;= dataInizio + DURATA_MAX_MESI mesi. </dd>
 <dd>
 giorni contiene da uno a cinque giorni tra lunedì e venerdì. </dd>
 <dd>
@@ -170,8 +180,10 @@ giorni contiene da uno a cinque giorni tra lunedì e venerdì. </dd>
 </div><div class="memdoc">
 
 <p>Crea una serie controllando i vincoli di ED4. </p>
-<p>Il controllo che la data di inizio non sia nel passato non si fa qui ma in GestorePrenotazioni, come per le prenotazioni singole.</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<pre class="fragment">   Il controllo che la data di inizio non sia nel passato non si fa qui
+   ma in
+   GestorePrenotazioni, come per le prenotazioni singole.
+</pre><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">dataInizio</td><td>prima data della serie. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">dataFine</td><td>data di termine, compresa. </td></tr>

@@ -1,9 +1,11 @@
 <map id="src/main/java/it/unisa/gruppo10/servizi/ServizioArchivio.java" name="src/main/java/it/unisa/gruppo10/servizi/ServizioArchivio.java">
-<area shape="rect" id="Node000001" title="Classe dei servizi che gestisce il caricamento e il salvataggio dell&#39;archivio." alt="" coords="196,5,471,50"/>
+<area shape="rect" id="Node000001" title="Classe dei servizi che gestisce il caricamento e il salvataggio dell&#39;archivio." alt="" coords="316,5,591,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,98,201,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="281,50,173,94,171,89,276,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,50,202,96,201,91,367,51"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="225,98,442,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="335,48,336,84,331,81,332,52"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="467,106,614,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="384,48,499,100,494,100,383,53"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="428,49,376,91,373,86,423,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="466,98,684,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="483,48,537,89,532,88,482,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="708,106,855,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="533,48,722,102,716,102,532,53"/>
 </map>

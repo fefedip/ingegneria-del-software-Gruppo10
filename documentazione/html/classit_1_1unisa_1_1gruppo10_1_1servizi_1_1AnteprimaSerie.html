@@ -99,7 +99,7 @@ $(function(){initNavTree('classit_1_1unisa_1_1gruppo10_1_1servizi_1_1AnteprimaSe
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:abfa32e0e378bb25b5700097f1f979b09" id="r_abfa32e0e378bb25b5700097f1f979b09"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abfa32e0e378bb25b5700097f1f979b09">AnteprimaSerie</a> (<a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1SerieRicorrente.html">SerieRicorrente</a> serie, List&lt; <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html">Prenotazione</a> &gt; libere, List&lt; <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1Conflitto.html">Conflitto</a> &gt; conflitti)</td></tr>
-<tr class="memdesc:abfa32e0e378bb25b5700097f1f979b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea l'anteprima.  <br /></td></tr>
+<tr class="memdesc:abfa32e0e378bb25b5700097f1f979b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; I conflitti delle occorrenze occupate.  <br /></td></tr>
 <tr class="memitem:a928ffd7a05b790028996af536c69e2d4" id="r_a928ffd7a05b790028996af536c69e2d4"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1SerieRicorrente.html">SerieRicorrente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a928ffd7a05b790028996af536c69e2d4">getSerie</a> ()</td></tr>
 <tr class="memdesc:a928ffd7a05b790028996af536c69e2d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la serie verificata.  <br /></td></tr>
 <tr class="memitem:ae713d996f1fee8e5c32d12c34c320555" id="r_ae713d996f1fee8e5c32d12c34c320555"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae713d996f1fee8e5c32d12c34c320555">getLibere</a> ()</td></tr>
@@ -120,7 +120,8 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Riepilogo e stato di disponibilità di una serie ricorrente prima del salvataggio. </p>
 <p>Raccoglie le date libere, i conflitti trovati e i dati di riepilogo prima del salvataggio definitivo. Permette di gestire l'inserimento in due fasi tramite <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1GestorePrenotazioni.html#a3f13aa0f6c7c41e7c862623a10049172" title="Prepara una serie ricorrente generando le occorrenze e dividendole tra libere e in conflitto,...">GestorePrenotazioni.preparaSerie()</a> e confermaSerie(), consentendo all'operatore di controllare l'esito e confermare prima di modificare l'archivio.</p>
-<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt"><a class="el" href="#a928ffd7a05b790028996af536c69e2d4" title="Restituisce la serie verificata.">getSerie()</a> != null &amp;&amp; <a class="el" href="#ae713d996f1fee8e5c32d12c34c320555" title="Restituisce le occorrenze libere, quelle che verranno inserite.">getLibere()</a> != null &amp;&amp; <a class="el" href="#a7e4df0ea61e3e730de7e75fc9d93b8b9" title="Restituisce i conflitti delle occorrenze occupate.">getConflitti()</a> != null</span> serie, libere e conflitti non sono null.</dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><span class="tt"><a class="el" href="#a928ffd7a05b790028996af536c69e2d4" title="Restituisce la serie verificata.">getSerie()</a> != null &amp;&amp; <a class="el" href="#ae713d996f1fee8e5c32d12c34c320555" title="Restituisce le occorrenze libere, quelle che verranno inserite.">getLibere()</a> != null &amp;&amp; <a class="el" href="#a7e4df0ea61e3e730de7e75fc9d93b8b9" title="Restituisce i conflitti delle occorrenze occupate.">getConflitti()</a> !=
+           null</span> serie, libere e conflitti non sono null.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1GestorePrenotazioni.html#a3f13aa0f6c7c41e7c862623a10049172" title="Prepara una serie ricorrente generando le occorrenze e dividendole tra libere e in conflitto,...">GestorePrenotazioni.preparaSerie</a> </dd>
 <dd>
 <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1GestorePrenotazioni.html#a35367234b22d0ccdab2819c2117eba22" title="Conferma l&#39;inserimento di una serie salvando nell&#39;archivio tutte le occorrenze libere dell&#39;anteprima.">GestorePrenotazioni.confermaSerie</a> </dd></dl>
@@ -149,8 +150,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Crea l'anteprima. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>&lt; I conflitti delle occorrenze occupate. </p>
+<p>Crea l'anteprima. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">serie</td><td>la serie verificata. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">libere</td><td>le occorrenze senza conflitti, in ordine di data. </td></tr>
@@ -241,7 +242,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce la data della prima occorrenza che verrà inserita. </p>
-<dl class="section return"><dt>Returns</dt><dd>la data più piccola tra le occorrenze libere. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>la data più piccola tra le occorrenze libere </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">!tutteInConflitto()</span> c'è almeno un'occorrenza libera. </dd></dl>
 
 </div>
@@ -282,7 +283,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce la data dell'ultima occorrenza che verrà inserita. </p>
-<dl class="section return"><dt>Returns</dt><dd>la data più grande tra le occorrenze libere. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>la data più grande tra le occorrenze libere </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">!tutteInConflitto()</span> c'è almeno un'occorrenza libera. </dd></dl>
 
 </div>

@@ -1,15 +1,31 @@
 <map id="src/main/java/it/unisa/gruppo10/gui/FinestraPrincipaleController.java" name="src/main/java/it/unisa/gruppo10/gui/FinestraPrincipaleController.java">
-<area shape="rect" id="Node000001" title="Controller della finestra principale dell&#39;interfaccia grafica." alt="" coords="506,5,736,67"/>
+<area shape="rect" id="Node000001" title="Controller della finestra principale dell&#39;interfaccia grafica." alt="" coords="1259,5,1489,67"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,115,191,160"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="505,61,206,117,205,112,505,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1256,40,1061,50,801,63,507,85,206,117,206,112,506,79,801,58,1061,44,1261,40"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="215,115,400,160"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="528,67,391,112,390,107,522,68"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1256,43,887,68,653,89,415,117,415,112,653,84,886,63,1261,42"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="424,115,609,160"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="591,67,551,107,549,102,586,69"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1256,46,975,74,801,93,625,117,624,112,801,88,974,69,1261,46"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="633,115,819,160"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="654,65,695,105,689,104,652,70"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1261,52,1064,81,834,117,833,112,1064,76,1256,52"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="843,115,1028,160"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="717,65,855,110,849,110,716,70"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="1052,124,1189,151"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="736,54,882,80,1041,112,1061,119,1056,119,1040,118,881,85,736,59"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1261,63,1044,114,1043,109,1256,64"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1052,124,1200,151"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1301,67,1174,120,1172,115,1296,68"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1223,124,1360,151"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1351,66,1313,114,1311,109,1346,69"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1383,124,1533,151"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1401,65,1440,112,1435,110,1399,70"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1557,124,1746,151"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1459,65,1603,118,1597,118,1458,70"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1770,124,1970,151"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1490,58,1792,120,1786,120,1489,63"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1995,124,2225,151"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1490,48,1982,112,2020,121,2015,120,1982,118,1489,54"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="2250,124,2442,151"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1490,42,1826,67,2031,87,2237,112,2271,120,2266,120,2236,118,2031,92,1825,72,1489,47"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="2466,124,2645,151"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1490,38,1675,46,1915,60,2184,81,2454,112,2486,120,2481,120,2454,118,2184,87,1915,65,1675,51,1490,43"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="2669,124,2879,151"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1490,37,1707,44,1997,58,2326,80,2657,112,2696,120,2691,120,2656,118,2325,85,1997,63,1707,50,1490,43"/>
 </map>

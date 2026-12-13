@@ -99,7 +99,7 @@ $(function(){initNavTree('classit_1_1unisa_1_1gruppo10_1_1servizi_1_1Statistiche
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a02677039807c45c3e81c08a90348260d" id="r_a02677039807c45c3e81c08a90348260d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a02677039807c45c3e81c08a90348260d">StatisticheOccupazione</a> (<a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Archivio.html">Archivio</a> archivio)</td></tr>
-<tr class="memdesc:a02677039807c45c3e81c08a90348260d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea il calcolo delle statistiche su un archivio.  <br /></td></tr>
+<tr class="memdesc:a02677039807c45c3e81c08a90348260d"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt; L'archivio da cui leggere aule e prenotazioni.  <br /></td></tr>
 <tr class="memitem:a8494afaf47d18739c83dcd7090fe008d" id="r_a8494afaf47d18739c83dcd7090fe008d"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1OccupazioneAula.html">OccupazioneAula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8494afaf47d18739c83dcd7090fe008d">occupazioneSettimana</a> (LocalDate lunedi)</td></tr>
 <tr class="memdesc:a8494afaf47d18739c83dcd7090fe008d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola l'occupazione di ogni aula in una settimana.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -111,8 +111,12 @@ static final int&#160;</td><td class="memItemRight"><b>ORE_SETTIMANALI</b> = 50<
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Calcola l'occupazione settimanale delle aule. </p>
-<p>Analizza le prenotazioni presenti nell'archivio per determinare, per ciascuna aula, il totale delle ore prenotate dal lunedì al venerdì e la relativa percentuale di utilizzo rispetto alle ore settimanali disponibili.</p>
-<dl class="section invariant"><dt>Invariant</dt><dd>archivio non è null. </dd></dl>
+<pre class="fragment">   Analizza le prenotazioni presenti nell'archivio per determinare, per
+   ciascuna aula, il totale delle ore prenotate dal lunedì al venerdì e
+   la
+   relativa percentuale di utilizzo rispetto alle ore settimanali
+   disponibili.
+</pre><dl class="section invariant"><dt>Invariant</dt><dd>archivio non è null. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classit_1_1unisa_1_1gruppo10_1_1servizi_1_1OccupazioneAula.html" title="L&#39;occupazione di un&#39;aula in una settimana: le ore prenotate e la percentuale sulle ore disponibili.">OccupazioneAula</a> </dd>
 <dd>
 <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Archivio.html" title="Contiene tutte le aule, i docenti e le prenotazioni.">Archivio</a> </dd></dl>
@@ -132,7 +136,8 @@ static final int&#160;</td><td class="memItemRight"><b>ORE_SETTIMANALI</b> = 50<
       </table>
 </div><div class="memdoc">
 
-<p>Crea il calcolo delle statistiche su un archivio. </p>
+<p>&lt; L'archivio da cui leggere aule e prenotazioni. </p>
+<p>Crea il calcolo delle statistiche su un archivio.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>l'archivio da cui leggere le prenotazioni. </td></tr>

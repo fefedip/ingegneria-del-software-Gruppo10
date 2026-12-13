@@ -13,5 +13,7 @@ var searchData=
   ['statistichecontroller_10',['StatisticheController',['../classit_1_1unisa_1_1gruppo10_1_1gui_1_1StatisticheController.html',1,'it::unisa::gruppo10::gui']]],
   ['statistichecontroller_2ejava_11',['StatisticheController.java',['../StatisticheController_8java.html',1,'']]],
   ['statisticheoccupazione_12',['StatisticheOccupazione',['../classit_1_1unisa_1_1gruppo10_1_1servizi_1_1StatisticheOccupazione.html',1,'it.unisa.gruppo10.servizi.StatisticheOccupazione'],['../classit_1_1unisa_1_1gruppo10_1_1servizi_1_1StatisticheOccupazione.html#a02677039807c45c3e81c08a90348260d',1,'it.unisa.gruppo10.servizi.StatisticheOccupazione.StatisticheOccupazione()']]],
-  ['statisticheoccupazione_2ejava_13',['StatisticheOccupazione.java',['../StatisticheOccupazione_8java.html',1,'']]]
+  ['statisticheoccupazione_2ejava_13',['StatisticheOccupazione.java',['../StatisticheOccupazione_8java.html',1,'']]],
+  ['su_20cosa_20l_20abbiamo_20sviluppata_14',['Su cosa l&apos;abbiamo sviluppata',['../index.html#autotoc_md1',1,'']]],
+  ['sviluppata_15',['Su cosa l&apos;abbiamo sviluppata',['../index.html#autotoc_md1',1,'']]]
 ];

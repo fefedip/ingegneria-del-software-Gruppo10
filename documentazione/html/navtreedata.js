@@ -25,6 +25,11 @@
 var NAVTREE =
 [
   [ "Prenotazione Aule - Gruppo 10", "index.html", [
+    [ "Su cosa l'abbiamo sviluppata", "index.html#autotoc_md1", null ],
+    [ "Come è organizzato il codice", "index.html#autotoc_md2", null ],
+    [ "Come leggere i commenti", "index.html#autotoc_md3", null ],
+    [ "Comandi utili", "index.html#autotoc_md4", null ],
+    [ "Gruppo 10", "index.html#autotoc_md5", null ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -44,7 +49,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AnteprimaSerie_8java.html",
-"enumit_1_1unisa_1_1gruppo10_1_1modello_1_1TipoAttivita.html#a6bc39a4d840247342fc06cdb982e20d4"
+"enumit_1_1unisa_1_1gruppo10_1_1modello_1_1TipoAttivita.html#ab34e317c0f2349c5c189f130b2e13094"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

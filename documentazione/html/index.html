@@ -93,7 +93,50 @@ $(function(){initNavTree('index.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2doxygen_2schermata__iniziale"></a></p>
-<p>Applicazione JavaFX per la gestione di aule, docenti e prenotazioni. </p>
+<p>Questo è il progetto del Gruppo 10 per il corso di Ingegneria del Software. È un'applicazione JavaFX che serve a gestire le aule, i docenti e le prenotazioni, anche quelle che si ripetono ogni settimana.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Su cosa l'abbiamo sviluppata</h1>
+<ul>
+<li>Java 8 (abbiamo usato Zulu FX 8, che ha già JavaFX dentro)</li>
+<li>Maven, tramite il wrapper <b>mvnw</b> che sta nella repo, così non serve installarlo</li>
+<li>JUnit 5 per i test</li>
+<li>Fedora Linux e Windows, perché nel gruppo usiamo tutti e due</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Come è organizzato il codice</h1>
+<p>Abbiamo diviso il codice in quattro package:</p>
+<ul>
+<li><b>modello</b>: i dati del programma (Aula, Docente, Prenotazione, SerieRicorrente...) e l'Archivio che li tiene tutti.</li>
+<li><b>servizi</b>: le operazioni sui dati, per esempio inserire una prenotazione, controllare i conflitti, calcolare le statistiche.</li>
+<li><b>persistenza</b>: il salvataggio e il caricamento dell'archivio su file.</li>
+<li><b>gui</b>: le schermate JavaFX e i loro controller.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Come leggere i commenti</h1>
+<p>Nei metodi abbiamo scritto i contratti come li abbiamo visti a lezione: precondizioni (<b></p><dl class="section pre"><dt>Precondition</dt><dd>), postcondizioni (<b></b></dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><b></b>) e invarianti (<b></b></dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd><b></b>). Nelle pagine delle classi li trovate come <em>Precondition</em>, <em>Postcondition</em> e <em>Invariant</em>.</dd></dl>
+<p></b></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<b>Comandi utili</b></h1>
+<p><b></b></p>
+<p><b>Compilare il progetto (su Windows si usa <b>mvnw.cmd</b> al posto di <b>./mvnw</b>): </p><pre class="fragment">./mvnw compile
+</pre><p></b></p>
+<p><b>Lanciare i test: </p><pre class="fragment">./mvnw test
+</pre><p></b></p>
+<p><b>Rigenerare questa documentazione (serve Doxygen installato): </p><pre class="fragment">doxygen Doxyfile
+</pre><p></b></p>
+<p><b></b></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<b>Gruppo 10</b></h1>
+<p><b></b></p>
+<p><b></p><ul>
+<li>Federico Di Prete</li>
+<li>Luca Fruncillo</li>
+<li>Francesco Gargiulo</li>
+<li>Giada Primavera </li>
+</ul>
+<p></b></p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

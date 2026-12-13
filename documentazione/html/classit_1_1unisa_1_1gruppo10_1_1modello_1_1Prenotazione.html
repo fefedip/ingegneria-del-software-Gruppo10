@@ -143,7 +143,6 @@ Public Member Functions</h2></td></tr>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:adf214d563edcd838ca8feebb2ce62d47" id="r_adf214d563edcd838ca8feebb2ce62d47"><td class="memItemLeft"><a id="adf214d563edcd838ca8feebb2ce62d47" name="adf214d563edcd838ca8feebb2ce62d47"></a>
 static final int&#160;</td><td class="memItemRight"><b>DENOMINAZIONE_MAX_LUNGHEZZA</b> = 100</td></tr>
-<tr class="memdesc:adf214d563edcd838ca8feebb2ce62d47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lunghezza massima della denominazione. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Rappresenta l'occupazione di un'aula da parte di un docente in una fascia oraria. </p>
@@ -355,8 +354,10 @@ serie è null per una prenotazione singola e non cambia mai. </dd></dl>
 </div><div class="memdoc">
 
 <p>Indica se la prenotazione è futura rispetto a un certo momento. </p>
-<p>Riceve "adesso" come parametro invece di leggere l'orologio di sistema, così nei test il risultato non dipende dal giorno in cui si eseguono.</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<pre class="fragment">   Riceve "adesso" come parametro invece di leggere l'orologio di
+   sistema,
+   così nei test il risultato non dipende dal giorno in cui si eseguono.
+</pre><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>rappresenta il momento di riferimento.</td></tr>
   </table>

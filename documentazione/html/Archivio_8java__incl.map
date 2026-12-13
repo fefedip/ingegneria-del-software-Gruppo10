@@ -1,7 +1,11 @@
 <map id="src/main/java/it/unisa/gruppo10/modello/Archivio.java" name="src/main/java/it/unisa/gruppo10/modello/Archivio.java">
-<area shape="rect" id="Node000001" title="Classe del modello che contiene tutte le aule, i docenti e le prenotazioni." alt="" coords="35,5,268,50"/>
+<area shape="rect" id="Node000001" title="Classe del modello che contiene tutte le aule, i docenti e le prenotazioni." alt="" coords="211,5,444,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,98,151,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,49,102,88,98,84,130,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="175,98,277,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,48,206,86,201,86,170,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,52,133,95,131,90,259,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,98,312,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="308,49,269,89,266,85,303,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="336,98,486,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="350,48,390,87,384,86,348,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="510,98,611,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="390,48,512,92,506,93,389,53"/>
 </map>

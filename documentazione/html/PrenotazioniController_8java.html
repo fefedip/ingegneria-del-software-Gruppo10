@@ -95,24 +95,135 @@ $(function(){initNavTree('PrenotazioniController_8java.html','',''); });
 
 <p>Controller della scheda Prenotazioni dell'interfaccia grafica.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import it.unisa.gruppo10.servizi.GestoreAule;</code><br />
+<div class="textblock"><code>import it.unisa.gruppo10.modello.Aula;</code><br />
+<code>import it.unisa.gruppo10.modello.DatiNonValidiException;</code><br />
+<code>import it.unisa.gruppo10.modello.Docente;</code><br />
+<code>import it.unisa.gruppo10.modello.FasciaOraria;</code><br />
+<code>import it.unisa.gruppo10.modello.Prenotazione;</code><br />
+<code>import it.unisa.gruppo10.servizi.GestoreAule;</code><br />
 <code>import it.unisa.gruppo10.servizi.GestoreDocenti;</code><br />
 <code>import it.unisa.gruppo10.servizi.GestorePrenotazioni;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.List;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.DateCell;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.layout.Border;</code><br />
+<code>import javafx.scene.layout.BorderStroke;</code><br />
+<code>import javafx.scene.layout.BorderStrokeStyle;</code><br />
+<code>import javafx.scene.layout.BorderWidths;</code><br />
+<code>import javafx.scene.layout.CornerRadii;</code><br />
+<code>import javafx.scene.layout.Region;</code><br />
+<code>import javafx.scene.paint.Color;</code><br />
+<code>import javafx.stage.Modality;</code><br />
+<code>import javafx.stage.Stage;</code><br />
+<code>import javafx.util.StringConverter;</code><br />
+<code>import javafx.util.converter.LocalDateStringConverter;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for PrenotazioniController.java:</div>
 <div class="dyncontent">
 <div class="center"><img src="PrenotazioniController_8java__incl.png" border="0" usemap="#asrc_2main_2java_2it_2unisa_2gruppo10_2gui_2PrenotazioniController_8java" loading="lazy" alt=""/></div>
 <map name="asrc_2main_2java_2it_2unisa_2gruppo10_2gui_2PrenotazioniController_8java" id="asrc_2main_2java_2it_2unisa_2gruppo10_2gui_2PrenotazioniController_8java">
-<area shape="rect" title="Controller della scheda Prenotazioni dell&#39;interfaccia grafica." alt="" coords="266,5,556,50"/>
-<area shape="rect" title=" " alt="" coords="5,98,191,143"/>
-<area shape="poly" title=" " alt="" coords="339,50,188,96,187,91,334,51"/>
-<area shape="rect" title=" " alt="" coords="215,98,400,143"/>
-<area shape="poly" title=" " alt="" coords="389,49,345,90,342,85,384,51"/>
-<area shape="rect" title=" " alt="" coords="424,98,609,143"/>
-<area shape="poly" title=" " alt="" coords="437,48,483,88,477,87,435,53"/>
-<area shape="rect" title=" " alt="" coords="634,106,770,134"/>
-<area shape="poly" title=" " alt="" coords="481,48,648,101,642,102,481,53"/>
+<area shape="rect" title="Controller della scheda Prenotazioni dell&#39;interfaccia grafica." alt="" coords="3992,5,4283,50"/>
+<area shape="rect" title=" " alt="" coords="5,106,230,134"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3252,32,2167,39,1595,48,1057,60,593,78,242,101,199,106,198,101,241,95,592,72,1057,55,1595,43,2167,34,3252,27,3994,29"/>
+<area shape="rect" title=" " alt="" coords="253,98,448,143"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3295,31,2281,38,1746,46,1241,59,801,77,464,101,464,95,801,71,1241,54,1746,41,2281,33,3295,26,3995,28"/>
+<area shape="rect" title=" " alt="" coords="473,98,668,143"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3333,32,2383,40,1883,48,1410,61,1000,78,684,101,684,95,999,73,1410,55,1883,43,2383,35,3333,27,3995,29"/>
+<area shape="rect" title=" " alt="" coords="693,98,888,143"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3371,33,2484,42,2019,51,1580,63,1198,79,904,101,904,95,1198,74,1580,57,2019,45,2484,37,3371,28,3995,29"/>
+<area shape="rect" title=" " alt="" coords="913,98,1108,143"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3408,34,2586,44,2155,52,1750,64,1396,80,1124,100,1124,95,1396,75,1749,59,2155,47,2586,38,3408,29,3994,29"/>
+<area shape="rect" title=" " alt="" coords="1133,98,1318,143"/>
+<area shape="poly" title=" " alt="" coords="3989,29,3445,35,2684,45,2286,53,1911,65,1586,81,1334,100,1333,95,1585,75,1911,60,2286,48,2684,39,3445,30,3995,29"/>
+<area shape="rect" title=" " alt="" coords="1342,98,1528,143"/>
+<area shape="poly" title=" " alt="" coords="3989,30,3482,36,2781,47,2073,67,1774,82,1543,100,1543,95,1774,77,2073,62,2781,41,3482,31,3995,29"/>
+<area shape="rect" title=" " alt="" coords="1552,98,1737,143"/>
+<area shape="poly" title=" " alt="" coords="3989,30,3520,38,2880,49,2236,69,1964,83,1752,101,1752,95,1964,78,2236,64,2880,44,3520,32,3995,30"/>
+<area shape="rect" title=" " alt="" coords="1761,106,1908,134"/>
+<area shape="poly" title=" " alt="" coords="3989,30,3545,36,2947,47,2354,67,2107,82,1921,101,1896,105,1895,100,1920,95,2107,77,2353,62,2947,41,3545,31,3995,29"/>
+<area shape="rect" title=" " alt="" coords="1932,106,2084,134"/>
+<area shape="poly" title=" " alt="" coords="3989,30,3577,38,3030,50,2490,70,2267,84,2097,101,2070,105,2070,100,2096,95,2266,78,2490,64,3030,44,3577,33,3994,30"/>
+<area shape="rect" title=" " alt="" coords="2109,106,2294,134"/>
+<area shape="poly" title=" " alt="" coords="3989,32,3616,42,3130,55,2654,75,2456,87,2306,101,2273,106,2272,100,2305,95,2456,82,2653,70,3130,50,3616,37,3994,31"/>
+<area shape="rect" title=" " alt="" coords="2318,106,2472,134"/>
+<area shape="poly" title=" " alt="" coords="3989,32,3651,42,3216,55,2793,74,2618,87,2485,101,2458,105,2458,100,2484,95,2617,81,2793,69,3216,50,3650,36,3995,31"/>
+<area shape="rect" title=" " alt="" coords="2496,98,2696,143"/>
+<area shape="poly" title=" " alt="" coords="3989,30,3751,36,3434,47,3076,67,2893,82,2711,100,2711,95,2892,77,3076,62,3434,41,3750,31,3995,29"/>
+<area shape="rect" title=" " alt="" coords="2720,106,2822,134"/>
+<area shape="poly" title=" " alt="" coords="3989,32,3719,42,3385,54,3066,74,2934,86,2834,101,2819,104,2818,99,2833,95,2934,81,3065,68,3385,49,3719,36,3995,32"/>
+<area shape="rect" title=" " alt="" coords="2845,98,3056,143"/>
+<area shape="poly" title=" " alt="" coords="3994,33,3582,56,3329,74,3072,100,3072,95,3329,69,3582,50,3989,33"/>
+<area shape="rect" title=" " alt="" coords="3081,106,3309,134"/>
+<area shape="poly" title=" " alt="" coords="3995,38,3683,64,3322,101,3283,106,3283,101,3321,95,3683,58,3989,38"/>
+<area shape="rect" title=" " alt="" coords="3333,106,3470,134"/>
+<area shape="poly" title=" " alt="" coords="3995,38,3752,62,3616,79,3482,101,3461,105,3461,100,3481,95,3616,74,3752,57,3989,38"/>
+<area shape="rect" title=" " alt="" coords="3494,106,3674,134"/>
+<area shape="poly" title=" " alt="" coords="3995,49,3687,101,3661,106,3660,100,3686,95,3989,50"/>
+<area shape="rect" title=" " alt="" coords="3699,106,3848,134"/>
+<area shape="poly" title=" " alt="" coords="4053,50,3842,105,3841,100,4048,51"/>
+<area shape="rect" title=" " alt="" coords="3872,106,4019,134"/>
+<area shape="poly" title=" " alt="" coords="4094,50,3988,102,3986,97,4089,51"/>
+<area shape="rect" title=" " alt="" coords="4043,106,4232,134"/>
+<area shape="poly" title=" " alt="" coords="4139,48,4139,93,4136,89,4136,52"/>
+<area shape="rect" title=" " alt="" coords="4256,106,4456,134"/>
+<area shape="poly" title=" " alt="" coords="4190,48,4313,101,4308,100,4189,53"/>
+<area shape="rect" title=" " alt="" coords="4481,106,4711,134"/>
+<area shape="poly" title=" " alt="" coords="4248,48,4517,103,4512,103,4247,53"/>
+<area shape="rect" title=" " alt="" coords="4735,106,4964,134"/>
+<area shape="poly" title=" " alt="" coords="4283,42,4492,65,4723,95,4761,104,4756,103,4722,101,4491,71,4283,47"/>
+<area shape="rect" title=" " alt="" coords="4988,106,5202,134"/>
+<area shape="poly" title=" " alt="" coords="4283,34,4602,57,4790,74,4977,95,5015,104,5009,103,4976,101,4789,79,4601,62,4283,40"/>
+<area shape="rect" title=" " alt="" coords="5226,98,5414,143"/>
+<area shape="poly" title=" " alt="" coords="4283,30,4466,36,4696,48,4951,67,5213,98,5208,98,4951,73,4696,54,4466,42,4283,35"/>
+<area shape="rect" title=" " alt="" coords="5439,106,5631,134"/>
+<area shape="poly" title=" " alt="" coords="4283,28,4505,32,4790,44,5108,64,5427,95,5463,103,5457,103,5427,101,5107,69,4790,49,4505,38,4283,33"/>
+<area shape="rect" title=" " alt="" coords="5655,98,5846,143"/>
+<area shape="poly" title=" " alt="" coords="4283,26,4536,29,4872,39,5253,59,5448,75,5643,98,5637,98,5447,81,5252,65,4872,44,4536,34,4283,31"/>
+<area shape="rect" title=" " alt="" coords="5871,106,6094,134"/>
+<area shape="poly" title=" " alt="" coords="4283,26,4573,28,4964,38,5409,59,5637,75,5859,95,5902,104,5897,103,5859,101,5636,80,5409,64,4964,43,4573,34,4283,31"/>
+<area shape="rect" title=" " alt="" coords="6119,98,6303,143"/>
+<area shape="poly" title=" " alt="" coords="4283,28,4678,35,5197,48,5714,68,5933,81,6106,98,6101,98,5933,86,5714,73,5197,54,4678,41,4283,34"/>
+<area shape="rect" title=" " alt="" coords="6327,106,6524,134"/>
+<area shape="poly" title=" " alt="" coords="4283,28,4723,35,5309,47,5890,67,6131,80,6315,95,6353,103,6348,103,6315,101,6131,85,5890,73,5309,53,4723,40,4283,33"/>
+<area shape="rect" title=" " alt="" coords="6547,98,6744,143"/>
+<area shape="poly" title=" " alt="" coords="4283,27,4757,33,5400,45,6047,65,6320,78,6534,98,6529,98,6319,84,6046,70,5400,50,4757,38,4283,33"/>
+<area shape="rect" title=" " alt="" coords="6767,98,6964,143"/>
+<area shape="poly" title=" " alt="" coords="4283,27,4796,31,5503,42,6217,63,6518,77,6754,98,6749,98,6518,82,6217,68,5503,48,4796,37,4283,32"/>
+<area shape="rect" title=" " alt="" coords="6987,98,7184,143"/>
+<area shape="poly" title=" " alt="" coords="4283,27,4835,30,5606,40,6008,49,6388,61,6717,76,6974,98,6969,98,6717,81,6387,66,6008,54,5606,46,4835,35,4283,32"/>
+<area shape="rect" title=" " alt="" coords="7207,98,7404,143"/>
+<area shape="poly" title=" " alt="" coords="4283,26,4874,29,5708,38,6145,47,6557,59,6916,75,7195,98,7189,98,6916,80,6557,64,6145,52,5708,43,4874,34,4283,32"/>
+<area shape="rect" title=" " alt="" coords="7428,106,7626,134"/>
+<area shape="poly" title=" " alt="" coords="4283,26,4918,28,5824,36,6297,45,6742,57,7126,74,7416,95,7455,103,7450,103,7416,101,7126,79,6742,62,6297,50,5824,42,4918,33,4283,32"/>
+<area shape="rect" title=" " alt="" coords="7650,106,7830,134"/>
+<area shape="poly" title=" " alt="" coords="4283,28,6067,50,7059,70,7422,82,7638,95,7673,103,7668,103,7637,101,7422,87,7059,75,6067,55,4283,33"/>
+<area shape="rect" title=" " alt="" coords="7854,106,8018,134"/>
+<area shape="poly" title=" " alt="" coords="4283,27,5060,34,6169,47,7225,67,7613,80,7842,95,7874,103,7869,103,7841,101,7612,86,7225,73,6169,52,5060,39,4283,33"/>
+<area shape="rect" title=" " alt="" coords="8042,106,8185,134"/>
+<area shape="poly" title=" " alt="" coords="4283,27,5095,32,6264,44,6854,53,7379,64,7788,78,7933,86,8030,95,8057,103,8052,102,8029,101,7933,92,7788,84,7379,69,6853,58,6264,49,5095,37,4283,32"/>
+<area shape="rect" title=" " alt="" coords="8209,106,8402,134"/>
+<area shape="poly" title=" " alt="" coords="4283,27,5126,34,6347,48,7515,68,7944,81,8198,95,8236,103,8231,103,8197,101,7944,86,7515,73,6347,53,5126,39,4283,33"/>
+<area shape="rect" title=" " alt="" coords="8426,98,8617,143"/>
+<area shape="poly" title=" " alt="" coords="4283,27,5153,33,6427,46,7661,66,8124,80,8413,98,8408,98,8124,85,7661,72,6427,51,5153,39,4283,32"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -125,7 +236,7 @@ Classes</h2></td></tr>
 <div class="textblock"><p>Controller della scheda Prenotazioni dell'interfaccia grafica. </p>
 <dl class="section author"><dt>Author</dt><dd>Federico Di Prete (commenti Doxygen) </dd>
 <dd>
-(implementazione) </dd></dl>
+Federico Di Prete (implementazione) </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

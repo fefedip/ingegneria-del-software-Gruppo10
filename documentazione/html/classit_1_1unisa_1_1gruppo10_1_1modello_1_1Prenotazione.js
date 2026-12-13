@@ -9,6 +9,5 @@ var classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione =
     [ "getTipo", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#af6d11f759027cd766df32652d770cd38", null ],
     [ "isFutura", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#ab5c8dd144681404bdf8e8c366c13e3c9", null ],
     [ "isOccorrenzaDiSerie", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#a35be06697caf51768b017aa023b2db3b", null ],
-    [ "modifica", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#a41193214fa24b6083292fcd8e750e054", null ],
-    [ "DENOMINAZIONE_MAX_LUNGHEZZA", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#adf214d563edcd838ca8feebb2ce62d47", null ]
+    [ "modifica", "classit_1_1unisa_1_1gruppo10_1_1modello_1_1Prenotazione.html#a41193214fa24b6083292fcd8e750e054", null ]
 ];
