@@ -6,7 +6,7 @@ anche quelle che si ripetono ogni settimana.
 
 ## Su cosa l'abbiamo sviluppata
 
-- Java 8 (abbiamo usato Zulu FX 8, che ha già JavaFX dentro)
+- Java 8 
 - Maven, tramite il wrapper **mvnw** che sta nella repo, così non serve installarlo
 - JUnit 5 per i test
 - Fedora Linux e Windows, perché nel gruppo usiamo tutti e due
@@ -23,7 +23,7 @@ Abbiamo diviso il codice in quattro package:
 ## Come leggere i commenti
 
 Nei metodi abbiamo scritto i contratti come li abbiamo visti a lezione:
-precondizioni (**@pre**), postcondizioni (**@post**) e invarianti (**@invariant**).
+precondizioni (**\@pre**), postcondizioni (**\@post**) e invarianti (**\@invariant**).
 Nelle pagine delle classi li trovate come _Precondition_, _Postcondition_ e _Invariant_.
 
 ## Comandi utili
