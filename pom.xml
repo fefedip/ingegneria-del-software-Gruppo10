@@ -29,7 +29,7 @@
     <!-- Risorse grafiche FXML -->
     <resources>
       <resource>
-        <directory>src/main/grafica</directory>
+        <directory>src/main/view</directory>
         <targetPath>it/unisa/gruppo10/gui</targetPath>
       </resource>
     </resources>
