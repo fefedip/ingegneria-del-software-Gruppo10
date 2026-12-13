@@ -132,7 +132,7 @@ documentazione/
 src/
   main/
     java/              Codice Java
-    grafica/           Schermate dell'interfaccia
+    grafica/           Schermate dell'interfaccia e anche foglio di stile
   test/
     java/              Test automatici JUnit
 pom.xml                Configurazione Maven
