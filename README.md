@@ -1,6 +1,6 @@
 # Ingegneria del Software - Gruppo 10
 
-## Prenotazione Aule 
+## Prenotazione Aule
 
 Applicazione desktop in Java e JavaFX per gestire le aule di un dipartimento, i docenti e le prenotazioni delle aule, sia singole sia ricorrenti ogni settimana. Il programma è stato pensato solo per essere usato da una singola persona, l'operatore di segreteria. Il programma controlla che un'aula non sia prenotata due volte nella stessa fascia oraria e che un docente non sia impegnato in due attività contemporaneamente.
 
@@ -42,7 +42,7 @@ REALIZZATA PER: Progetto del corso di Ingegneria del Software, Università degli
 
 Non è necessario installare Maven manualmente: ho inserito nel repository il Maven Wrapper (`mvnw` su Linux, `mvnw.cmd` su Windows) per garantire che tutti utilizzino la stessa versione di Maven (3.9.9). Questa scelta è stata particolarmente utile visto che io e i miei compagni utilizziamo SO differenti.
 
-Il `.gitattributes` l'ho configurato per gestire le differenze nelle terminazioni delle righe tra Windows e Linux.
+Il `.gitattributes` è configurato per gestire le differenze nelle terminazioni delle righe tra Windows e Linux.
 
 ## Avvio rapido
 
@@ -111,14 +111,12 @@ Su Windows:
 .\mvnw.cmd clean package
 ```
 
-
 ### Dove vengono salvati i dati
 
 L'archivio viene salvato nel file `archivio-prenotazioni-aule.dat`, nella cartella home dell'utente:
 
 - Linux: `/home/<utente>/archivio-prenotazioni-aule.dat`
 - Windows: `C:\Users\<utente>\archivio-prenotazioni-aule.dat`
-
 
 ## Struttura del repository
 
@@ -134,7 +132,7 @@ documentazione/
 src/
   main/
     java/              Codice Java
-    grafica/           Schermate dell'interfaccia 
+    grafica/           Schermate dell'interfaccia
   test/
     java/              Test automatici JUnit
 pom.xml                Configurazione Maven
@@ -241,7 +239,6 @@ Al termine dell'esecuzione, Maven mostra un riepilogo contenente:
 - `Failures`: numero di test con asserzioni non soddisfatte.
 - `Errors`: numero di test terminati con errori.
 - `Skipped`: numero di test non eseguiti.
-
 
 ### Test prestazionali (NF1 e NF2)
 
