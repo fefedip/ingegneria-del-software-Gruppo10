@@ -79,8 +79,10 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
         
         Archivio a = null;
 
-        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
-
+        try (FileInputStream fis = new FileInputStream(file);
+             BufferedInputStream bis = new BufferedInputStream(fis);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
+                
             a = (Archivio) ois.readObject();
             
             if (a == null) {
@@ -114,7 +116,9 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
             parent.mkdirs();
         }
 
-        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
+        try (FileOutputStream fos = new FileOutputStream(file);
+             BufferedOutputStream bos = new BufferedOutputStream(fos);
+             ObjectOutputStream oos = new ObjectOutputStream(bos)) {
             oos.writeObject(archivio);
         }
 
