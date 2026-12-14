@@ -135,7 +135,6 @@ public class PersistenzaSerializzataTest {
     ArchivioCorrottoException ex = assertThrows(
             ArchivioCorrottoException.class, persistenza::carica);
     assertNotNull(ex.getCause());
-    System.gc();
     }
 
     @Test
