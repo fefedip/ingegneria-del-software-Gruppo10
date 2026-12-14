@@ -24,6 +24,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
@@ -107,6 +108,12 @@ public class App extends Application {
         controller.inizializza(gestoreAule, gestoreDocenti, gestorePrenotazioni, statistiche, servizioArchivio);
 
         stage.setTitle("Gestione prenotazioni aule - Gruppo 10");
+
+        //icona della finestra e della barra delle applicazioni, in più dimensioni
+        for (int dimensione : new int[] {16, 32, 48, 64, 128, 256}) {
+            stage.getIcons().add(new Image(getClass().getResourceAsStream("icone/app-" + dimensione + ".png")));
+        }
+
         stage.setScene(new Scene(root));
 
         //gestione chiusura finestra in casi limite(Errore di scrittura o File originale danneggiato non sovrascritto)
