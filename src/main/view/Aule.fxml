@@ -8,8 +8,8 @@
     <padding>
         <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
     </padding>
-    <Label text="Gestione aule"/>
-    <Label text="Consulta, cerca e aggiorna le aule registrate." wrapText="true"/>
+    <Label text="Gestione aule" styleClass="titolo"/>
+    <Label text="Consulta, cerca e aggiorna le aule registrate." styleClass="sottotitolo" wrapText="true"/>
     <HBox spacing="10.0" alignment="BOTTOM_LEFT">
         <VBox spacing="4.0">
             <Label text="Criterio"/>

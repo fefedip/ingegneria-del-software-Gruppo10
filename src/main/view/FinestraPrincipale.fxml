@@ -5,6 +5,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8.0.60" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.gruppo10.gui.FinestraPrincipaleController" prefWidth="1200.0" prefHeight="800.0">
 
@@ -22,26 +23,41 @@
         <TabPane fx:id="schede" tabClosingPolicy="UNAVAILABLE">
             <tabs>
                 <Tab fx:id="tabAule" text="Aule">
+                <graphic>
+                        <ImageView><Image url="@icone/aule.png"/></ImageView>
+                </graphic>
                     <content>
                         <fx:include fx:id="aule" source="Aule.fxml"/>
                     </content>
                 </Tab>
                 <Tab fx:id="tabDocenti" text="Docenti">
+                <graphic>
+                        <ImageView><Image url="@icone/docenti.png"/></ImageView>
+                </graphic>
                     <content>
                         <fx:include fx:id="docenti" source="Docenti.fxml"/>
                     </content>
                 </Tab>
                 <Tab fx:id="tabPrenotazioni" text="Prenotazioni">
+                <graphic>
+                        <ImageView><Image url="@icone/prenotazioni.png"/></ImageView>
+                </graphic>
                     <content>
                         <fx:include fx:id="prenotazioni" source="Prenotazioni.fxml"/>
                     </content>
                 </Tab>
                 <Tab fx:id="tabCalendario" text="Calendario">
+                <graphic>
+                        <ImageView><Image url="@icone/calendario.png"/></ImageView>
+                </graphic>
                     <content>
                         <fx:include fx:id="calendario" source="Calendario.fxml"/>
                     </content>
                 </Tab>
                 <Tab fx:id="tabStatistiche" text="Statistiche">
+                 <graphic>
+                        <ImageView><Image url="@icone/statistiche.png"/></ImageView>
+                 </graphic>
                     <content>
                         <fx:include fx:id="statistiche" source="Statistiche.fxml"/>
                     </content>

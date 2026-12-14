@@ -112,6 +112,7 @@ public class AuleController {
             finestra.initOwner(tabellaAule.getScene().getWindow());
             finestra.initModality(Modality.APPLICATION_MODAL);
             finestra.setTitle("Nuova aula");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait();
             if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();
@@ -140,6 +141,7 @@ public class AuleController {
             finestra.initOwner(tabellaAule.getScene().getWindow());
             finestra.initModality(Modality.APPLICATION_MODAL);
             finestra.setTitle("Modifica aula");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait();
             if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();

@@ -19,8 +19,8 @@
         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
     </padding>
 
-    <Label text="Gestione prenotazioni" />
-    <Label text="Consulta, inserisci e gestisci le prenotazioni delle aule." wrapText="true" />
+    <Label text="Gestione prenotazioni" styleClass="titolo" />
+    <Label text="Consulta, inserisci e gestisci le prenotazioni delle aule." styleClass="sottotitolo" wrapText="true" />
 
     <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>

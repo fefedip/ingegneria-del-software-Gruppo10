@@ -8,8 +8,8 @@
     <padding>
         <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
     </padding>
-    <Label text="Calendario settimanale"/>
-    <Label text="Consulta le prenotazioni di un’aula o di un docente, dal lunedì al venerdì." wrapText="true"/>
+    <Label text="Calendario settimanale" styleClass="titolo"/>
+    <Label text="Consulta le prenotazioni di un’aula o di un docente, dal lunedì al venerdì." styleClass="sottotitolo" wrapText="true"/>
     <fx:define>
         <ToggleGroup fx:id="gruppoVista"/>
     </fx:define>
@@ -121,7 +121,7 @@
             </GridPane>
         </content>
     </ScrollPane>
-    <FlowPane hgap="8.0" vgap="6.0">
+    <FlowPane id="legenda" hgap="8.0" vgap="6.0">
         <Label text="Lezione"/>
         <Label text="Esame"/>
         <Label text="Seminario"/>
