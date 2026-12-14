@@ -129,9 +129,18 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Salva l'archivio in un file con la serializzazione di Java. </p>
-<p>Scrive l'oggetto <a class="el" href="classit_1_1unisa_1_1gruppo10_1_1modello_1_1Archivio.html" title="Contiene tutte le aule, i docenti e le prenotazioni.">Archivio</a> intero con ObjectOutputStream e lo rilegge con ObjectInputStream: in un solo file finiscono tutti i dati e i collegamenti tra prenotazioni, aule e docenti, senza scrivere codice per ogni campo. Il file non si legge con un editor, ma nessun requisito lo chiede.</p>
-<p>Le classi salvate implementano Serializable e hanno un serialVersionUID fisso, così i file salvati restano leggibili dopo una ricompilazione.</p>
-<dl class="section invariant"><dt>Invariant</dt><dd>file non è null. </dd></dl>
+<pre class="fragment">   Scrive l'oggetto Archivio intero con ObjectOutputStream e lo rilegge
+   con
+   ObjectInputStream: in un solo file finiscono tutti i dati e i
+   collegamenti
+   tra prenotazioni, aule e docenti, senza scrivere codice per ogni
+   campo.
+   Il file non si legge con un editor, ma nessun requisito lo chiede.
+
+   Le classi salvate implementano Serializable e hanno un
+   serialVersionUID
+   fisso, così i file salvati restano leggibili dopo una ricompilazione.
+</pre><dl class="section invariant"><dt>Invariant</dt><dd>file non è null. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acfb206ead2e141d21f1fa9d12eb3d67d" name="acfb206ead2e141d21f1fa9d12eb3d67d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acfb206ead2e141d21f1fa9d12eb3d67d">&#9670;&#160;</a></span>PersistenzaSerializzata()</h2>
