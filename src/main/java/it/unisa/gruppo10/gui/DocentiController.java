@@ -99,6 +99,7 @@ public class DocentiController {
             finestra.initOwner(tabellaDocenti.getScene().getWindow());
             finestra.initModality(Modality.APPLICATION_MODAL);
             finestra.setTitle("Nuovo docente");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait();
             if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();
@@ -126,6 +127,7 @@ public class DocentiController {
             finestra.initOwner(tabellaDocenti.getScene().getWindow());
             finestra.initModality(Modality.APPLICATION_MODAL);
             finestra.setTitle("Modifica docente");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait();
             if (Boolean.TRUE.equals(root.getUserData())) aggiornaTabella();

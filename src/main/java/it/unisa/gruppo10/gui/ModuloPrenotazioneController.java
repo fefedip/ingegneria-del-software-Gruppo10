@@ -352,6 +352,7 @@ public class ModuloPrenotazioneController {
                     finestra.initOwner(btnConferma.getScene().getWindow());
                     finestra.initModality(Modality.APPLICATION_MODAL);
                     finestra.setTitle("Conflitti della serie");
+                    root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
                     finestra.setScene(new Scene(root));
                     // mostra aspetta la scelta, se annulla esco senza inserire
                     if (!controller.mostra(anteprima)) {

@@ -446,6 +446,7 @@ public class PrenotazioniController {
             finestra.initModality(Modality.APPLICATION_MODAL); // ho scelto modale per non permettere all'utente di
                                                                // usare altre finestre senza chiudere questa
             finestra.setTitle("Nuova prenotazione");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait(); // cosi' aggiorno la tabella solo quando chiudo questa finestra
 
@@ -504,6 +505,7 @@ public class PrenotazioniController {
             finestra.initOwner(tabellaPrenotazioni.getScene().getWindow());
             finestra.initModality(Modality.APPLICATION_MODAL);
             finestra.setTitle("Modifica prenotazione");
+            root.getStylesheets().add(getClass().getResource("stile.css").toExternalForm());
             finestra.setScene(new Scene(root));
             finestra.showAndWait();
 

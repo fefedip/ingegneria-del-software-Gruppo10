@@ -8,8 +8,8 @@
     <padding>
         <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
     </padding>
-    <Label text="Conflitti della serie"/>
-    <Label text="Alcune occorrenze non possono essere inserite. Controlla i motivi prima di decidere." wrapText="true"/>
+    <Label text="Conflitti della serie" styleClass="titolo"/>
+    <Label text="Alcune occorrenze non possono essere inserite. Controlla i motivi prima di decidere." styleClass="sottotitolo" wrapText="true"/>
     <Label fx:id="labelRiepilogo" text="" wrapText="true"/>
     <TableView fx:id="tabellaConflitti" VBox.vgrow="ALWAYS" minHeight="120.0">
     <columns>
