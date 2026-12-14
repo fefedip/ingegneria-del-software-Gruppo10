@@ -18,17 +18,20 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-
 /**
  * @brief Salva l'archivio in un file con la serializzazione di Java.
  *
- * Scrive l'oggetto Archivio intero con ObjectOutputStream e lo rilegge con
- * ObjectInputStream: in un solo file finiscono tutti i dati e i collegamenti
- * tra prenotazioni, aule e docenti, senza scrivere codice per ogni campo.
- * Il file non si legge con un editor, ma nessun requisito lo chiede.
+ *        Scrive l'oggetto Archivio intero con ObjectOutputStream e lo rilegge
+ *        con
+ *        ObjectInputStream: in un solo file finiscono tutti i dati e i
+ *        collegamenti
+ *        tra prenotazioni, aule e docenti, senza scrivere codice per ogni
+ *        campo.
+ *        Il file non si legge con un editor, ma nessun requisito lo chiede.
  *
- * Le classi salvate implementano Serializable e hanno un serialVersionUID
- * fisso, così i file salvati restano leggibili dopo una ricompilazione.
+ *        Le classi salvate implementano Serializable e hanno un
+ *        serialVersionUID
+ *        fisso, così i file salvati restano leggibili dopo una ricompilazione.
  *
  * @invariant file non è null.
  */
@@ -47,7 +50,7 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      * @post la persistenza rispetta l'invariante ed è collegata al file ricevuto.
      */
     public PersistenzaSerializzata(File file) {
-        
+
         this.file = file;
 
     }
@@ -59,7 +62,7 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      */
     @Override
     public boolean esiste() {
-        
+
         return file.exists() && file.isFile();
 
     }
@@ -72,24 +75,25 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      * @pre il file esiste.
      * 
      * @throws ArchivioCorrottoException se il file non si riesce a leggere o non
-     * contiene un Archivio valido; la causa originale è nell'eccezione.
+     *                                   contiene un Archivio valido; la causa
+     *                                   originale è nell'eccezione.
      */
     @Override
     public Archivio carica() throws ArchivioCorrottoException {
-        
+
         Archivio a = null;
 
         try (FileInputStream fis = new FileInputStream(file);
-             BufferedInputStream bis = new BufferedInputStream(fis);
-             ObjectInputStream ois = new ObjectInputStream(bis)) {
-                
+                BufferedInputStream bis = new BufferedInputStream(fis);
+                ObjectInputStream ois = new ObjectInputStream(bis)) {
+
             a = (Archivio) ois.readObject();
-            
+
             if (a == null) {
                 throw new ArchivioCorrottoException("Il file non contiene un archivio valido.", null);
             }
 
-        }catch (IOException | ClassNotFoundException | ClassCastException ex){
+        } catch (IOException | ClassNotFoundException | ClassCastException ex) {
             throw new ArchivioCorrottoException("Impossibile leggere l'archivio dal file: " + file.getName(), ex);
         }
 
@@ -105,24 +109,23 @@ public class PersistenzaSerializzata implements PersistenzaArchivio {
      * 
      * @post il file contiene l'archivio salvato.
      * 
-     * @throws IOException se la scrittura non riesce, l'archivio in memoria non cambia.
+     * @throws IOException se la scrittura non riesce, l'archivio in memoria non
+     *                     cambia.
      */
     @Override
     public void salva(Archivio archivio) throws IOException {
 
         File parent = file.getParentFile();
 
-        if((parent != null) && (!parent.exists())) {
+        if ((parent != null) && (!parent.exists())) {
             parent.mkdirs();
         }
 
         try (FileOutputStream fos = new FileOutputStream(file);
-             BufferedOutputStream bos = new BufferedOutputStream(fos);
-             ObjectOutputStream oos = new ObjectOutputStream(bos)) {
+                BufferedOutputStream bos = new BufferedOutputStream(fos);
+                ObjectOutputStream oos = new ObjectOutputStream(bos)) {
             oos.writeObject(archivio);
         }
 
-        
-        
     }
 }

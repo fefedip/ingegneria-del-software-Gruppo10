@@ -1,18 +1,21 @@
 /**
  * @file DatiNonValidiException.java
  * @author Giada Primavera (scheletri classi)
- * @author (implementazione)
+ * @author Giada Primavera (implementazione)
  */
 package it.unisa.gruppo10.modello;
 
 /**
- * @brief Segnala che un dato inserito dall'operatore non rispetta i vincoli dei requisiti sui dati.
+ * @brief Segnala che un dato inserito dall'operatore non rispetta i vincoli dei
+ *        requisiti sui dati.
  *
- * Indica anche il campo a cui si riferisce l'errore, così il controller può
- * evidenziare proprio quel campo nel modulo senza conoscere le regole.
+ *        Indica anche il campo a cui si riferisce l'errore, così il controller
+ *        può
+ *        evidenziare proprio quel campo nel modulo senza conoscere le regole.
  *
- * È un'eccezione controllata (checked): il compilatore obbliga chi chiama a
- * gestirla, quindi un dato sbagliato non può far chiudere il programma.
+ *        È un'eccezione controllata (checked): il compilatore obbliga chi
+ *        chiama a
+ *        gestirla, quindi un dato sbagliato non può far chiudere il programma.
  */
 public class DatiNonValidiException extends Exception {
 
